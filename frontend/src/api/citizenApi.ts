@@ -5,7 +5,7 @@ import type {
   PublicQueueData,
   Service,
   Token,
-} from "../types";
+} from "@shared/types";
 import {
   mockCancelToken,
   mockGetCenter,
@@ -16,15 +16,15 @@ import {
   mockRescheduleToken,
   resetMockCitizenData,
 } from "./mockCitizenApi";
-import { apiRequest } from "./httpClient";
+import { apiRequest } from "@shared/api/httpClient";
 import {
   isCenterListResponse,
   isCenterResponse,
   isJoinResponse,
   isPublicQueueData,
   isToken,
-} from "./apiSchemas";
-import { resetQueueEngine } from "./queueEngine";
+} from "@shared/api/apiSchemas";
+import { resetQueueEngine } from "@shared/api/queueEngine";
 
 const MOCK_API = import.meta.env.VITE_MOCK_API === "true";
 
