@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
+import DemoModeControls from "@shared/components/DemoModeControls";
+import type { Token } from "@shared/types";
+import { isMockApiEnabled, resetMockData } from "../api/citizenApi";
 import CitizenNavbar from "../components/citizen/CitizenNavbar";
-import DemoModeControls from "../components/common/DemoModeControls";
-import type { Token } from "../types";
 
 export interface CitizenLayoutProps {
   centerCode: string;
@@ -20,7 +21,13 @@ export default function CitizenLayout({
     <div className="flex min-h-screen flex-col bg-[#FAFAFC] text-[#111827]">
       <CitizenNavbar currentCenterCode={centerCode} activeToken={activeToken} />
       <main className={mainClassName}>{children}</main>
-      <DemoModeControls />
+      <DemoModeControls
+        isMockApi={isMockApiEnabled}
+        onReset={resetMockData}
+        resetRedirectTo="/c/JM-NID-01"
+        displayTo="/display/JM-NID-01"
+        containerClassName="max-w-6xl"
+      />
     </div>
   );
 }

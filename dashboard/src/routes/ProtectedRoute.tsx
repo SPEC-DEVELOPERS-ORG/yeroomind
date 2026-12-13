@@ -6,7 +6,7 @@ import {
   hasExpiredStaffSession,
   isStaffRoleAllowed,
 } from "../utils/authStore";
-import type { StaffRole } from "../types/auth";
+import type { StaffRole } from "@shared/types/auth";
 
 interface ProtectedRouteProps {
   role: StaffRole;

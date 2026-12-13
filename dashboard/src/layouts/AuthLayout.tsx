@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { ArrowLeft } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import DemoModeControls from "../components/common/DemoModeControls";
+import DemoModeControls from "@shared/components/DemoModeControls";
+import { isMockApiEnabled, resetMockData } from "../api/supervisorApi";
 import ThemeSwitcher from "../components/common/ThemeSwitcher";
 import { getFrontendUrl } from "../utils/appUrls";
 
@@ -31,7 +32,13 @@ export default function AuthLayout({ children }: AuthLayoutProps) {
         {children}
       </main>
 
-      <DemoModeControls />
+      <DemoModeControls
+        isMockApi={isMockApiEnabled}
+        onReset={resetMockData}
+        resetRedirectTo="/login?role=SUPERVISOR"
+        displayHref={`${getFrontendUrl()}/display/JM-NID-01`}
+        containerClassName="max-w-7xl"
+      />
     </div>
   );
 }

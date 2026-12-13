@@ -14,10 +14,10 @@ import "@fontsource/inter/latin-700.css";
 import "@fontsource/inter/latin-ext-700.css";
 import "@fontsource/inter/latin-800.css";
 import "@fontsource/inter/latin-ext-800.css";
-import "./utils/i18n";
-import "./assets/styles/index.css";
+import "@shared/utils/i18n";
+import "@shared/assets/styles/index.css";
 import { router } from "./routes/router";
-import { ThemeProvider } from "./contexts/ThemeProvider";
+import { ThemeProvider } from "@shared/contexts/ThemeProvider";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

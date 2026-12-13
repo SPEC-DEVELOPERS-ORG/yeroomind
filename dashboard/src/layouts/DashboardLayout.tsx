@@ -1,13 +1,14 @@
 import type { ReactNode } from "react";
 import { LogOut, MonitorSpeaker } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { Center } from "../types";
-import i18n, { changeAppLanguage } from "../utils/i18n";
+import DemoModeControls from "@shared/components/DemoModeControls";
+import type { Center } from "@shared/types";
+import i18n, { changeAppLanguage } from "@shared/utils/i18n";
+import yeroomindLogo from "@shared/assets/images/yeroomind-y-logo.png";
+import { isMockApiEnabled, resetMockData } from "../api/supervisorApi";
 import { getFrontendUrl } from "../utils/appUrls";
 import A4Poster from "../components/poster/A4Poster";
-import DemoModeControls from "../components/common/DemoModeControls";
 import ThemeSwitcher from "../components/common/ThemeSwitcher";
-import yeroomindLogo from "../assets/images/yeroomind-y-logo.png";
 
 export type SupervisorTab = "overview" | "services" | "activity";
 
@@ -131,7 +132,13 @@ export default function DashboardLayout({
         {children}
       </main>
 
-      <DemoModeControls />
+      <DemoModeControls
+        isMockApi={isMockApiEnabled}
+        onReset={resetMockData}
+        resetRedirectTo="/login?role=SUPERVISOR"
+        displayHref={`${getFrontendUrl()}/display/JM-NID-01`}
+        containerClassName="max-w-7xl"
+      />
     </div>
   );
 }
