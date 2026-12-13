@@ -1,6 +1,6 @@
 import { MapPin, Timer, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { PublicServiceBoard, ServiceStatus } from "../../types";
+import type { PublicServiceBoard, ServiceStatus } from "@shared/types";
 import DisplayEmptyState from "./DisplayEmptyState";
 import DisplayStatusPill from "./DisplayStatusPill";
 

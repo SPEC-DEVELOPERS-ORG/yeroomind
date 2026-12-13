@@ -1,7 +1,7 @@
 import { ChevronRight, Clock3, ShieldCheck, Users } from "lucide-react";
 import { motion } from "motion/react";
 import { useTranslation } from "react-i18next";
-import type { Service } from "../../types";
+import type { Service } from "@shared/types";
 
 export interface ServiceSelectionCardProps {
   service: Service;
