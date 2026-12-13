@@ -1,7 +1,7 @@
 import { CircleSlash, RefreshCw } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { SupervisorTokenAction, Token } from "../../types";
-import { SECTION_HOVER } from "../../utils/styles";
+import type { SupervisorTokenAction, Token } from "@shared/types";
+import { SECTION_HOVER } from "@shared/utils/styles";
 import Card from "../common/Card";
 
 export interface ExceptionsCardProps {
