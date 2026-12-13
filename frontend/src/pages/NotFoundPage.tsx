@@ -2,7 +2,7 @@ import { Link, useRouteError } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { MapPinOff } from "lucide-react";
 import CitizenLayout from "../layouts/CitizenLayout";
-import { SECTION_HOVER } from "../utils/styles";
+import { SECTION_HOVER } from "@shared/utils/styles";
 
 export default function NotFoundPage() {
   const { t } = useTranslation();
