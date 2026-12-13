@@ -1,6 +1,6 @@
 import { Activity } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { QueueEvent } from "../../types";
+import type { QueueEvent } from "@shared/types";
 
 export interface ActivityFeedListProps {
   events: QueueEvent[];
