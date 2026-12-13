@@ -1,6 +1,12 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, loadEnv } from "vite";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const sharedDir = path.resolve(__dirname, "../shared");
+const nodeModulesDir = path.resolve(__dirname, "node_modules");
 
 function validateDeploymentUrl(name: string, value: string | undefined): void {
   if (!value?.trim()) {
@@ -51,8 +57,24 @@ export default defineConfig(({ command, mode }) => {
 
   return {
     plugins: [react(), tailwindcss()],
+    resolve: {
+      alias: {
+        "@shared": sharedDir,
+        react: path.join(nodeModulesDir, "react"),
+        "react-dom": path.join(nodeModulesDir, "react-dom"),
+        "react-router-dom": path.join(nodeModulesDir, "react-router-dom"),
+        "lucide-react": path.join(nodeModulesDir, "lucide-react"),
+        motion: path.join(nodeModulesDir, "motion"),
+        i18next: path.join(nodeModulesDir, "i18next"),
+        "react-i18next": path.join(nodeModulesDir, "react-i18next"),
+        "socket.io-client": path.join(nodeModulesDir, "socket.io-client"),
+      },
+    },
     server: {
       port: 5173,
+      fs: {
+        allow: [path.resolve(__dirname, "..")],
+      },
     },
   };
 });
