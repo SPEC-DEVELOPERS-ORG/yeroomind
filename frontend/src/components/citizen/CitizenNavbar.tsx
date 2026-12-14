@@ -2,17 +2,16 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Building2, Languages, Ticket } from "lucide-react";
-import { changeAppLanguage } from "../../utils/i18n";
-import i18n from "../../utils/i18n";
+import i18n, { changeAppLanguage } from "@shared/utils/i18n";
 import { getDashboardUrl } from "../../utils/appUrls";
 import {
   readStoredTicketAccess,
   type StoredTicketAccess,
 } from "../../utils/ticketStorage";
 import { getCenters, getToken } from "../../api/citizenApi";
-import { subscribeQueueChanges } from "../../api/queueEngine";
-import yeroomindLogo from "../../assets/images/yeroomind-y-logo.png";
-import type { Center, Token } from "../../types";
+import { subscribeQueueChanges } from "@shared/api/queueEngine";
+import yeroomindLogo from "@shared/assets/images/yeroomind-y-logo.png";
+import type { Center, Token } from "@shared/types";
 
 export interface CitizenNavbarProps {
   currentCenterCode: string;

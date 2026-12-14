@@ -8,7 +8,7 @@ import type {
   SupervisorData,
   SupervisorTokenAction,
   Token,
-} from "../types";
+} from "@shared/types";
 import { clearStaffSession } from "../utils/authStore";
 import {
   mockCallNext,
@@ -20,7 +20,7 @@ import {
   mockUpdateAutomationConfig,
   mockUpdateService,
 } from "./mockSupervisorApi";
-import { apiRequest } from "./httpClient";
+import { apiRequest } from "@shared/api/httpClient";
 import {
   isBooth,
   isCenterAnnouncement,
@@ -29,10 +29,15 @@ import {
   isSupervisorData,
   isToken,
   isTokenOrNull,
-} from "./apiSchemas";
-import { resetQueueEngine } from "./queueEngine";
+} from "@shared/api/apiSchemas";
+import { resetQueueEngine } from "@shared/api/queueEngine";
 
 const MOCK_API = import.meta.env.VITE_MOCK_API === "true";
+
+function handleStaffUnauthorized(): void {
+  clearStaffSession();
+  window.dispatchEvent(new Event("yeroomind:session-expired"));
+}
 
 export function getSupervisorData(): Promise<SupervisorData> {
   return MOCK_API
@@ -41,6 +46,7 @@ export function getSupervisorData(): Promise<SupervisorData> {
         "/centers/current/supervisor",
         {},
         isSupervisorData,
+        handleStaffUnauthorized,
       );
 }
 
@@ -57,6 +63,7 @@ export function updateSupervisorService(
           body: JSON.stringify(patch),
         },
         isService,
+        handleStaffUnauthorized,
       );
 }
 
@@ -73,6 +80,7 @@ export function setSupervisorServiceStatus(
           body: JSON.stringify({ status }),
         },
         isService,
+        handleStaffUnauthorized,
       );
 }
 
@@ -89,6 +97,7 @@ export function setSupervisorBoothStatus(
           body: JSON.stringify({ status }),
         },
         isBooth,
+        handleStaffUnauthorized,
       );
 }
 
@@ -99,6 +108,7 @@ export function callNextForService(serviceId: string): Promise<Token | null> {
         `/services/${encodeURIComponent(serviceId)}/call-next`,
         { method: "POST" },
         isTokenOrNull,
+        handleStaffUnauthorized,
       );
 }
 
@@ -115,6 +125,7 @@ export function applySupervisorTokenAction(
           body: JSON.stringify({ action }),
         },
         isToken,
+        handleStaffUnauthorized,
       );
 }
 
@@ -131,6 +142,7 @@ export function updateCenterAnnouncement(
         },
         (value): value is CenterAnnouncement | null =>
           value === null || isCenterAnnouncement(value),
+        handleStaffUnauthorized,
       );
 }
 
@@ -146,6 +158,7 @@ export function updateAutomationConfig(
           body: JSON.stringify(patch),
         },
         isQueueAutomationConfig,
+        handleStaffUnauthorized,
       );
 }
 

@@ -1,9 +1,9 @@
 import { useEffect, useRef } from "react";
 import { io, type Socket } from "socket.io-client";
-import { isMockApiEnabled } from "../api/supervisorApi";
 import { subscribeQueueChanges } from "../api/queueEngine";
 
 const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || "http://localhost:5000";
+const MOCK_API = import.meta.env.VITE_MOCK_API === "true";
 
 /**
  * Refreshes queue data when the local mock state changes, on a polling
@@ -13,6 +13,7 @@ export function useQueueSync(
   onChange: (initial?: boolean) => void,
   intervalMs: number,
   centerCode?: string,
+  isMockApi = MOCK_API,
 ): void {
   const onChangeRef = useRef(onChange);
 
@@ -27,7 +28,7 @@ export function useQueueSync(
     const timer = window.setInterval(refresh, intervalMs);
 
     let socket: Socket | null = null;
-    if (!isMockApiEnabled) {
+    if (!isMockApi) {
       socket = io(SOCKET_URL, { transports: ["websocket", "polling"] });
       socket.on("connect", () => {
         if (centerCode) {
@@ -46,5 +47,5 @@ export function useQueueSync(
       unsubscribe();
       socket?.disconnect();
     };
-  }, [centerCode, intervalMs]);
+  }, [centerCode, intervalMs, isMockApi]);
 }

@@ -8,16 +8,16 @@ import {
   Zap,
   ZapOff,
 } from "lucide-react";
-import i18n from "../utils/i18n";
-import { resolveLocalizedServiceName } from "../utils/validation";
-import { dateFormatter, timeFormatter } from "../utils/dateTime";
-import { extractErrorMessage } from "../utils/errorMessage";
-import { useQueueSync } from "../hooks/useQueueSync";
-import { getPublicQueue } from "../api/citizenApi";
-import type { PublicQueueData, PublicServiceBoard } from "../types";
+import i18n from "@shared/utils/i18n";
+import { resolveLocalizedServiceName } from "@shared/utils/validation";
+import { dateFormatter, timeFormatter } from "@shared/utils/dateTime";
+import { extractErrorMessage } from "@shared/utils/errorMessage";
+import { useQueueSync } from "@shared/hooks/useQueueSync";
+import { getPublicQueue, isMockApiEnabled } from "../api/citizenApi";
+import type { PublicQueueData, PublicServiceBoard } from "@shared/types";
 import DisplayLayout from "../layouts/DisplayLayout";
 import ServiceBoardCard from "../components/display/ServiceBoardCard";
-import yeroomindLogo from "../assets/images/yeroomind-y-logo.png";
+import yeroomindLogo from "@shared/assets/images/yeroomind-y-logo.png";
 
 const POLL_INTERVAL_MS = 3_000;
 const RECENT_CALLS_LIMIT = 6;
@@ -39,7 +39,7 @@ export default function PublicDisplayPage() {
     }
   }, [centerCode, t]);
 
-  useQueueSync(() => void load(), POLL_INTERVAL_MS, centerCode);
+  useQueueSync(() => void load(), POLL_INTERVAL_MS, centerCode, isMockApiEnabled);
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 1_000);

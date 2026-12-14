@@ -1,13 +1,21 @@
 import type {
+  Booth,
   Center,
   CenterAnnouncement,
+  DailyStats,
   JoinResponse,
   PublicQueueData,
+  QueueAutomationConfig,
   QueueCall,
+  QueueEvent,
+  QueueEventType,
   Service,
+  ServiceQueueSummary,
+  SupervisorData,
   Token,
   TokenStatus,
 } from "../types";
+import type { StaffRole } from "../types/auth";
 
 export type ResponseGuard<T> = (value: unknown) => value is T;
 
@@ -21,6 +29,26 @@ const TOKEN_STATUSES: TokenStatus[] = [
   "DEFERRED_DOCS",
   "CANCELLED",
   "EXPIRED",
+];
+
+const QUEUE_EVENT_TYPES: QueueEventType[] = [
+  "TOKEN_JOINED",
+  "TOKEN_CALLED",
+  "TOKEN_RECALLED",
+  "SERVICE_STARTED",
+  "TOKEN_COMPLETED",
+  "TOKEN_NO_SHOW",
+  "TOKEN_DEFERRED",
+  "TOKEN_CANCELLED",
+  "TOKEN_REQUEUED",
+  "BOOTH_ACTIVATED",
+  "BOOTH_PAUSED",
+  "BOOTH_CLOSED",
+  "SERVICE_OPENED",
+  "SERVICE_PAUSED",
+  "SERVICE_CLOSED",
+  "SERVICE_UPDATED",
+  "CONFIG_UPDATED",
 ];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -95,6 +123,16 @@ export const isService: ResponseGuard<Service> = (value): value is Service =>
     isFiniteNumber(value.ewtMinutes) ||
     value.ewtMinutes === "unavailable");
 
+export const isBooth: ResponseGuard<Booth> = (value): value is Booth =>
+  isRecord(value) &&
+  isString(value.id) &&
+  isString(value.centerId) &&
+  isString(value.serviceId) &&
+  isFiniteNumber(value.boothNumber) &&
+  (value.status === "ACTIVE" ||
+    value.status === "PAUSED" ||
+    value.status === "CLOSED");
+
 export const isToken: ResponseGuard<Token> = (value): value is Token =>
   isRecord(value) &&
   isString(value.id) &&
@@ -124,6 +162,33 @@ export const isToken: ResponseGuard<Token> = (value): value is Token =>
   (value.applicantName === undefined || isString(value.applicantName)) &&
   (value.phoneLast4 === undefined || isString(value.phoneLast4));
 
+export const isTokenOrNull: ResponseGuard<Token | null> = (
+  value,
+): value is Token | null => value === null || isToken(value);
+
+export const isQueueAutomationConfig: ResponseGuard<QueueAutomationConfig> = (
+  value,
+): value is QueueAutomationConfig =>
+  isRecord(value) &&
+  typeof value.autoCallEnabled === "boolean" &&
+  isFiniteNumber(value.responseTimeoutSeconds) &&
+  isFiniteNumber(value.recallLimit);
+
+export const isQueueEvent: ResponseGuard<QueueEvent> = (
+  value,
+): value is QueueEvent =>
+  isRecord(value) &&
+  isString(value.id) &&
+  isString(value.at) &&
+  isString(value.type) &&
+  QUEUE_EVENT_TYPES.includes(value.type as QueueEventType) &&
+  (value.actor === "AUTOMATION" ||
+    value.actor === "SUPERVISOR" ||
+    value.actor === "CITIZEN") &&
+  isNullableString(value.serviceId) &&
+  isNullableString(value.tokenCode) &&
+  (value.boothNumber === null || isFiniteNumber(value.boothNumber));
+
 export const isQueueCall: ResponseGuard<QueueCall> = (
   value,
 ): value is QueueCall =>
@@ -135,6 +200,37 @@ export const isQueueCall: ResponseGuard<QueueCall> = (
     value.status === "IN_SERVICE") &&
   isString(value.at) &&
   isFiniteNumber(value.recallCount);
+
+export const isServiceQueueSummary: ResponseGuard<ServiceQueueSummary> = (
+  value,
+): value is ServiceQueueSummary =>
+  isRecord(value) &&
+  isString(value.serviceId) &&
+  (value.status === "OPEN" ||
+    value.status === "PAUSED" ||
+    value.status === "CLOSED") &&
+  isFiniteNumber(value.waitingCount) &&
+  isFiniteNumber(value.calledCount) &&
+  isFiniteNumber(value.inServiceCount) &&
+  isFiniteNumber(value.completedCount) &&
+  isFiniteNumber(value.noShowCount) &&
+  isFiniteNumber(value.deferredCount) &&
+  isFiniteNumber(value.activeBooths) &&
+  (isFiniteNumber(value.ewtMinutes) || value.ewtMinutes === "unavailable") &&
+  isArrayOf(value.current, isQueueCall) &&
+  isStringArray(value.nextWaiting);
+
+export const isDailyStats: ResponseGuard<DailyStats> = (
+  value,
+): value is DailyStats =>
+  isRecord(value) &&
+  isString(value.date) &&
+  isFiniteNumber(value.tokensIssued) &&
+  isFiniteNumber(value.completed) &&
+  isFiniteNumber(value.noShowRate) &&
+  isFiniteNumber(value.missingDocsRate) &&
+  isFiniteNumber(value.averageWaitMinutes) &&
+  isFiniteNumber(value.averageCaptureMinutes);
 
 export const isCenterResponse: ResponseGuard<{
   center: Center;
@@ -154,6 +250,21 @@ export const isJoinResponse: ResponseGuard<JoinResponse> = (
   (isFiniteNumber(value.ewtMinutes) || value.ewtMinutes === "unavailable") &&
   isString(value.accessSecret) &&
   isString(value.tokenId);
+
+export const isSupervisorData: ResponseGuard<SupervisorData> = (
+  value,
+): value is SupervisorData =>
+  isRecord(value) &&
+  isCenter(value.center) &&
+  isArrayOf(value.services, isService) &&
+  isArrayOf(value.booths, isBooth) &&
+  isDailyStats(value.stats) &&
+  isArrayOf(value.tokens, isToken) &&
+  isArrayOf(value.queues, isServiceQueueSummary) &&
+  isArrayOf(value.events, isQueueEvent) &&
+  isQueueAutomationConfig(value.config) &&
+  isFiniteNumber(value.version) &&
+  isString(value.generatedAt);
 
 export const isPublicQueueData: ResponseGuard<PublicQueueData> = (
   value,
@@ -177,3 +288,28 @@ export const isPublicQueueData: ResponseGuard<PublicQueueData> = (
   typeof value.config.autoCallEnabled === "boolean" &&
   isFiniteNumber(value.version) &&
   isString(value.updatedAt);
+
+export const isStaffLoginResponse: ResponseGuard<{
+  name: string;
+  email: string;
+  role: StaffRole;
+}> = (
+  value,
+): value is { name: string; email: string; role: StaffRole } =>
+  isRecord(value) &&
+  isString(value.name) &&
+  isString(value.email) &&
+  value.role === "SUPERVISOR";
+
+export const isUnknownResponse: ResponseGuard<unknown> = (
+  value,
+): value is unknown => {
+  return (
+    value === null ||
+    Array.isArray(value) ||
+    isRecord(value) ||
+    typeof value === "string" ||
+    typeof value === "number" ||
+    typeof value === "boolean"
+  );
+};

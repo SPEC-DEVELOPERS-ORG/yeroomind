@@ -1,6 +1,6 @@
 import { Hourglass, PauseCircle, Ticket, Users, XCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { PublicServiceBoard } from "../../types";
+import type { PublicServiceBoard } from "@shared/types";
 
 export interface DisplayEmptyStateProps {
   board: PublicServiceBoard;

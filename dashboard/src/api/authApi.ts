@@ -1,9 +1,14 @@
-import type { LoginRequest, StaffRole, StaffSession } from "../types/auth";
+import type { LoginRequest, StaffRole, StaffSession } from "@shared/types/auth";
 import { clearStaffSession, setStaffSession } from "../utils/authStore";
-import { apiRequest } from "./httpClient";
-import { isStaffLoginResponse, isUnknownResponse } from "./apiSchemas";
+import { apiRequest } from "@shared/api/httpClient";
+import { isStaffLoginResponse, isUnknownResponse } from "@shared/api/apiSchemas";
 
 const MOCK_API = import.meta.env.VITE_MOCK_API === "true";
+
+function handleStaffUnauthorized(): void {
+  clearStaffSession();
+  window.dispatchEvent(new Event("yeroomind:session-expired"));
+}
 
 export async function loginStaff(
   request: LoginRequest,
@@ -37,6 +42,7 @@ export async function loginStaff(
       body: JSON.stringify(request),
     },
     isStaffLoginResponse,
+    handleStaffUnauthorized,
   );
   if (result.role !== role) {
     throw {
@@ -58,6 +64,7 @@ export async function logoutStaff(): Promise<void> {
         "/auth/logout",
         { method: "POST" },
         isUnknownResponse,
+        handleStaffUnauthorized,
       );
     }
   } finally {

@@ -1,45 +1,74 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { MonitorSpeaker, RotateCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { isMockApiEnabled, resetMockData } from "../../api/supervisorApi";
-import { getFrontendUrl } from "../../utils/appUrls";
+
+export interface DemoModeControlsProps {
+  isMockApi: boolean;
+  onReset: () => void;
+  resetRedirectTo: string;
+  displayTo?: string;
+  displayHref?: string;
+  containerClassName?: string;
+}
 
 /**
  * Quiet footer bar containing demo-mode reset controls and quick display link.
  */
-export default function DemoModeControls() {
+export default function DemoModeControls({
+  isMockApi,
+  onReset,
+  resetRedirectTo,
+  displayTo,
+  displayHref,
+  containerClassName = "max-w-6xl",
+}: DemoModeControlsProps) {
   const { t } = useTranslation();
   const [confirming, setConfirming] = useState(false);
 
   function handleReset() {
-    resetMockData();
+    onReset();
     setConfirming(false);
-    window.location.assign("/login?role=SUPERVISOR");
+    window.location.assign(resetRedirectTo);
   }
 
   return (
     <footer className="mt-12 border-t border-gray-200 bg-white">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 text-xs text-gray-600 sm:px-6 lg:px-8">
+      <div
+        className={`mx-auto flex flex-wrap items-center justify-between gap-3 px-4 py-4 text-xs text-gray-600 sm:px-6 lg:px-8 ${containerClassName}`}
+      >
         <div className="flex flex-wrap items-center gap-4">
-          {isMockApiEnabled && (
+          {isMockApi && (
             <span className="inline-flex items-center gap-2 font-medium text-gray-600">
               <span className="size-1.5 rounded-full bg-[#DB2777]" aria-hidden="true" />
               {t("demo.label")}
             </span>
           )}
-          <a
-            href={`${getFrontendUrl()}/display/JM-NID-01`}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 font-semibold text-gray-700 transition-colors duration-200 hover:text-[#BE185D]"
-          >
-            <MonitorSpeaker size={14} aria-hidden="true" />
-            {t("supervisor.viewDisplay")}
-          </a>
+          {displayTo ? (
+            <Link
+              to={displayTo}
+              className="inline-flex items-center gap-1.5 font-semibold text-gray-700 transition-colors duration-200 hover:text-[#BE185D]"
+            >
+              <MonitorSpeaker size={14} aria-hidden="true" />
+              {t("supervisor.viewDisplay")}
+            </Link>
+          ) : (
+            displayHref && (
+              <a
+                href={displayHref}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 font-semibold text-gray-700 transition-colors duration-200 hover:text-[#BE185D]"
+              >
+                <MonitorSpeaker size={14} aria-hidden="true" />
+                {t("supervisor.viewDisplay")}
+              </a>
+            )
+          )}
         </div>
 
-        {isMockApiEnabled && (
+        {isMockApi && (
           <AnimatePresence mode="wait" initial={false}>
             {confirming ? (
               <motion.div

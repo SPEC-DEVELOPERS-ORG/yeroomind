@@ -1,7 +1,7 @@
 import { QRCodeSVG } from "qrcode.react";
 import { useTranslation } from "react-i18next";
-import type { Center } from "../../types";
-import yeroomindLogo from "../../assets/images/yeroomind-y-logo.png";
+import type { Center } from "@shared/types";
+import yeroomindLogo from "@shared/assets/images/yeroomind-y-logo.png";
 
 interface A4PosterProps {
   center: Center;

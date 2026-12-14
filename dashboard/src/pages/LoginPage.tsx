@@ -7,13 +7,13 @@ import {
   clearExpiredSessionFlag,
   getStaffSession,
 } from "../utils/authStore";
-import { extractErrorMessage } from "../utils/errorMessage";
-import { SECTION_HOVER } from "../utils/styles";
-import type { StaffRole } from "../types/auth";
+import { extractErrorMessage } from "@shared/utils/errorMessage";
+import { SECTION_HOVER } from "@shared/utils/styles";
+import type { StaffRole } from "@shared/types/auth";
 import AuthLayout from "../layouts/AuthLayout";
-import Button from "../components/common/Button";
-import TextInput from "../components/common/TextInput";
-import yeroomindLogo from "../assets/images/yeroomind-y-logo.png";
+import Button from "@shared/components/Button";
+import TextInput from "@shared/components/TextInput";
+import yeroomindLogo from "@shared/assets/images/yeroomind-y-logo.png";
 
 const SUPERVISOR_HOME = "/supervisor";
 

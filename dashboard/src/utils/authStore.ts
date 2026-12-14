@@ -1,4 +1,4 @@
-import type { StaffRole, StaffSession } from "../types/auth";
+import type { StaffRole, StaffSession } from "@shared/types/auth";
 
 const SESSION_KEY = "yeroomind-staff-session";
 const EXPIRED_MARKER_KEY = "yeroomind-staff-session-expired";

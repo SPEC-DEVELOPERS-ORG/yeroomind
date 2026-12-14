@@ -9,7 +9,7 @@ import {
   LogOut,
   MapPin,
 } from "lucide-react";
-import type { Token } from "../../types";
+import type { Token } from "@shared/types";
 
 export interface QueueAlertBannerProps {
   ticket: Token;

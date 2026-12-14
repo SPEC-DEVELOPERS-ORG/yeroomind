@@ -1,5 +1,4 @@
 import type { ApiError, ApiErrorCode } from "../types";
-import { clearStaffSession } from "../utils/authStore";
 import type { ResponseGuard } from "./apiSchemas";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
@@ -45,6 +44,7 @@ export async function apiRequest<T>(
   path: string,
   options: RequestInit = {},
   validate: ResponseGuard<T>,
+  onUnauthorized?: () => void,
 ): Promise<T> {
   const headers = new Headers(options.headers);
   headers.set("Accept", "application/json");
@@ -110,9 +110,8 @@ export async function apiRequest<T>(
         ? payload.message
         : "The request could not be completed.";
     const error = apiError(response.status, code, message);
-    if (response.status === 401) {
-      clearStaffSession();
-      window.dispatchEvent(new Event("yeroomind:session-expired"));
+    if (response.status === 401 && onUnauthorized) {
+      onUnauthorized();
     }
     throw error;
   }
