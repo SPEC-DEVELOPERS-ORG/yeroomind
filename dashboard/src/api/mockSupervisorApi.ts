@@ -10,7 +10,7 @@ import type {
   SupervisorData,
   SupervisorTokenAction,
   Token,
-} from "@shared/types";
+} from "../types";
 import {
   engineCallNext,
   engineGetCenter,
@@ -22,7 +22,7 @@ import {
   engineUpdateAnnouncement,
   engineUpdateConfig,
   engineUpdateService,
-} from "@shared/api/queueEngine";
+} from "../api/queueEngine";
 
 const wait = (milliseconds = 250) =>
   new Promise<void>((resolve) => window.setTimeout(resolve, milliseconds));

@@ -2,7 +2,7 @@ import { Link, useRouteError } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { MapPinOff } from "lucide-react";
 import CitizenLayout from "../layouts/CitizenLayout";
-import { SECTION_HOVER } from "@shared/utils/styles";
+import { SECTION_HOVER } from "../utils/styles";
 
 export default function NotFoundPage() {
   const { t } = useTranslation();
@@ -11,7 +11,6 @@ export default function NotFoundPage() {
 
   return (
     <CitizenLayout
-      centerCode="JM-NID-01"
       mainClassName="mx-auto grid w-full max-w-5xl flex-1 place-items-center px-4 py-16 sm:px-6"
     >
       <section
@@ -25,7 +24,7 @@ export default function NotFoundPage() {
           {isKnown ? t("notFound.description") : t("notFound.errorDescription")}
         </p>
         <Link
-          to="/c/JM-NID-01"
+          to="/"
           className="mt-6 inline-flex min-h-11 items-center justify-center rounded-lg bg-[#BE185D] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 ease-out hover:bg-[#9D174D]"
         >
           {t("notFound.back")}

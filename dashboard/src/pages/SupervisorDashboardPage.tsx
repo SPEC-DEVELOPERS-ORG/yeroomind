@@ -10,12 +10,12 @@ import {
   UsersRound,
   XCircle,
 } from "lucide-react";
-import i18n from "@shared/utils/i18n";
+import i18n from "../utils/i18n";
 import { getFrontendUrl } from "../utils/appUrls";
 import { getStaffSession } from "../utils/authStore";
-import { timeFormatter } from "@shared/utils/dateTime";
-import { extractErrorMessage } from "@shared/utils/errorMessage";
-import { SECTION_HOVER } from "@shared/utils/styles";
+import { timeFormatter } from "../utils/dateTime";
+import { extractErrorMessage } from "../utils/errorMessage";
+import { SECTION_HOVER } from "../utils/styles";
 import { logoutStaff } from "../api/authApi";
 import {
   applySupervisorTokenAction,
@@ -28,7 +28,7 @@ import {
   updateCenterAnnouncement,
   updateSupervisorService,
 } from "../api/supervisorApi";
-import { useQueueSync } from "@shared/hooks/useQueueSync";
+import { useQueueSync } from "../hooks/useQueueSync";
 import type {
   Booth,
   BoothStatus,
@@ -38,7 +38,7 @@ import type {
   SupervisorData,
   SupervisorTokenAction,
   Token,
-} from "@shared/types";
+} from "../types";
 import DashboardLayout, { type SupervisorTab } from "../layouts/DashboardLayout";
 import Card from "../components/common/Card";
 import ActivityFeedList from "../components/supervisor/ActivityFeedList";

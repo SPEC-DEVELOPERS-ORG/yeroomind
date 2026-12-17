@@ -1,6 +1,6 @@
 import { CheckCircle2, PauseCircle, XCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { ServiceStatus } from "@shared/types";
+import type { ServiceStatus } from "../../types";
 
 const STATUS_PILL: Record<ServiceStatus, string> = {
   OPEN: "border-emerald-300/30 bg-emerald-400/15 text-emerald-200",

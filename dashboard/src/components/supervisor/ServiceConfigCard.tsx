@@ -1,7 +1,7 @@
 import { CheckCircle2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { Service, ServiceStatus } from "@shared/types";
-import { SECTION_HOVER, statusTone } from "@shared/utils/styles";
+import type { Service, ServiceStatus } from "../../types";
+import { SECTION_HOVER, statusTone } from "../../utils/styles";
 import Card from "../common/Card";
 
 export interface ServiceDraft {

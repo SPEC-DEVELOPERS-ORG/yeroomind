@@ -1,25 +1,25 @@
 import { useEffect, useState } from "react";
 import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { LogIn } from "lucide-react";
+import { Eye, EyeOff, LogIn } from "lucide-react";
 import { loginStaff } from "../api/authApi";
 import {
   clearExpiredSessionFlag,
+  getRoleHomePath,
   getStaffSession,
 } from "../utils/authStore";
-import { extractErrorMessage } from "@shared/utils/errorMessage";
-import { SECTION_HOVER } from "@shared/utils/styles";
-import type { StaffRole } from "@shared/types/auth";
+import { extractErrorMessage } from "../utils/errorMessage";
+import { SECTION_HOVER } from "../utils/styles";
 import AuthLayout from "../layouts/AuthLayout";
-import Button from "@shared/components/Button";
-import TextInput from "@shared/components/TextInput";
-import yeroomindLogo from "@shared/assets/images/yeroomind-y-logo.png";
+import Button from "../components/common/Button";
+import TextInput from "../components/common/TextInput";
+import yeroomindLogo from "../assets/images/yeroomind-y-logo.png";
 
-const SUPERVISOR_HOME = "/supervisor";
-
-function safeDestination(value: string | null): string {
-  if (!value) return SUPERVISOR_HOME;
-  if (!value.startsWith("/") || value.startsWith("//")) return SUPERVISOR_HOME;
+function safeDestination(value: string | null): string | null {
+  if (!value) return null;
+  if (!value.startsWith("/") || value.startsWith("//") || value === "/login") {
+    return null;
+  }
   return value;
 }
 
@@ -27,11 +27,12 @@ export default function LoginPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const requestedRole: StaffRole = "SUPERVISOR";
   const next = safeDestination(searchParams.get("next"));
   const expired = searchParams.get("expired") === "true";
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -41,7 +42,7 @@ export default function LoginPage() {
 
   const existingSession = getStaffSession();
   if (existingSession) {
-    return <Navigate to={SUPERVISOR_HOME} replace />;
+    return <Navigate to={getRoleHomePath(existingSession.role)} replace />;
   }
 
   async function handleSubmit(event: React.FormEvent) {
@@ -49,13 +50,13 @@ export default function LoginPage() {
     setError("");
     setSubmitting(true);
     try {
-      const session = await loginStaff(
-        { email: email.trim(), password },
-        requestedRole,
-      );
-      navigate(session.role === requestedRole ? next : SUPERVISOR_HOME, {
-        replace: true,
+      const session = await loginStaff({
+        email: email.trim(),
+        password,
       });
+      const roleHome = getRoleHomePath(session.role);
+      const target = next && next.startsWith(roleHome) ? next : roleHome;
+      navigate(target, { replace: true });
     } catch (loginError) {
       setError(extractErrorMessage(loginError, t("auth.loginFailed")));
     } finally {
@@ -80,16 +81,11 @@ export default function LoginPage() {
           <h1 className="type-page-title mt-5 text-white">YerooMind</h1>
           <p className="type-copy-inverse mt-2">{t("auth.staffSignIn")}</p>
         </div>
+
         <form
           onSubmit={(event) => void handleSubmit(event)}
           className="space-y-4 p-7"
         >
-          <fieldset>
-            <legend className="type-label mb-2">{t("auth.role")}</legend>
-            <p className="min-h-11 rounded-xl border border-pink-200 bg-pink-50 px-3 py-3 text-sm font-semibold text-[#9D174D]">
-              {t("auth.supervisor")}
-            </p>
-          </fieldset>
           {expired && (
             <p
               role="status"
@@ -98,6 +94,7 @@ export default function LoginPage() {
               {t("auth.sessionExpired")}
             </p>
           )}
+
           <div>
             <label htmlFor="staff-email" className="type-label mb-2 block">
               {t("auth.email")}
@@ -107,21 +104,35 @@ export default function LoginPage() {
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
+              placeholder="name@yeroomind.gov.et"
               autoComplete="username"
             />
           </div>
+
           <div>
             <label htmlFor="staff-password" className="type-label mb-2 block">
               {t("auth.password")}
             </label>
-            <TextInput
-              id="staff-password"
-              type="password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              autoComplete="current-password"
-            />
+            <div className="relative">
+              <TextInput
+                id="staff-password"
+                type={showPassword ? "text" : "password"}
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                autoComplete="current-password"
+                className="pr-11"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((current) => !current)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="absolute right-2 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-md text-gray-500 transition hover:bg-gray-100 hover:text-[#111827]"
+              >
+                {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+              </button>
+            </div>
           </div>
+
           {error && (
             <p
               role="alert"
@@ -130,12 +141,13 @@ export default function LoginPage() {
               {error}
             </p>
           )}
+
           <Button
             type="submit"
-            disabled={submitting || !email.trim() || !password.trim()}
+            disabled={submitting || !email.trim() || !password}
             className="flex min-h-12 w-full items-center justify-center gap-2 font-bold"
           >
-            <LogIn size={19} />
+            <LogIn size={19} aria-hidden="true" />
             {submitting ? t("auth.signingIn") : t("auth.signIn")}
           </Button>
         </form>

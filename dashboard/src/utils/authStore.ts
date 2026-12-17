@@ -1,20 +1,43 @@
-import type { StaffRole, StaffSession } from "@shared/types/auth";
+import type { StaffRole, StaffSession } from "../types/auth";
 
 const SESSION_KEY = "yeroomind-staff-session";
 const EXPIRED_MARKER_KEY = "yeroomind-staff-session-expired";
-const LEGACY_SUPERVISOR_KEY = "yeroomind-supervisor-session";
+
+const VALID_ROLES = new Set<StaffRole>([
+  "SUPER_ADMIN",
+  "OFFICE_MANAGER",
+  "SUPERVISOR",
+  "BOOTH_OFFICER",
+]);
 
 let memorySession: StaffSession | null = null;
+
+export function getRoleHomePath(role: StaffRole): string {
+  switch (role) {
+    case "SUPER_ADMIN":
+      return "/admin";
+    case "OFFICE_MANAGER":
+      return "/manager";
+    case "SUPERVISOR":
+      return "/supervisor";
+    case "BOOTH_OFFICER":
+      return "/officer";
+  }
+}
 
 function isValidSession(value: unknown): value is StaffSession {
   if (!value || typeof value !== "object") return false;
   const session = value as Partial<StaffSession>;
   return (
-    session.role === "SUPERVISOR" &&
+    typeof session.role === "string" &&
+    VALID_ROLES.has(session.role as StaffRole) &&
     typeof session.name === "string" &&
     session.name.trim().length > 0 &&
     typeof session.email === "string" &&
     session.email.trim().length > 0 &&
+    (session.officeId === null ||
+      session.officeId === undefined ||
+      typeof session.officeId === "string") &&
     typeof session.expiresAt === "number" &&
     Number.isFinite(session.expiresAt)
   );
@@ -25,7 +48,6 @@ function markSessionExpired(): void {
   try {
     localStorage.setItem(EXPIRED_MARKER_KEY, "true");
     localStorage.removeItem(SESSION_KEY);
-    localStorage.removeItem(LEGACY_SUPERVISOR_KEY);
   } catch {
     // The in-memory session was already cleared.
   }
@@ -59,21 +81,6 @@ export function getStaffSession(): StaffSession | null {
       return null;
     }
 
-    // Migrate only unexpired legacy sessions. Never extend an old session.
-    const now = Date.now();
-    const legacySupervisor = readSession(LEGACY_SUPERVISOR_KEY);
-    if (legacySupervisor && legacySupervisor.expiresAt > now) {
-      return setStaffSession({
-        ...legacySupervisor,
-        role: "SUPERVISOR",
-      });
-    }
-
-    if (legacySupervisor) {
-      markSessionExpired();
-      return null;
-    }
-
     return memorySession && memorySession.expiresAt > Date.now()
       ? memorySession
       : null;
@@ -88,7 +95,6 @@ export function setStaffSession(session: StaffSession): StaffSession {
   try {
     localStorage.setItem(SESSION_KEY, JSON.stringify(session));
     localStorage.removeItem(EXPIRED_MARKER_KEY);
-    localStorage.removeItem(LEGACY_SUPERVISOR_KEY);
   } catch {
     // The current tab keeps the session in memory when storage is blocked.
   }
@@ -99,7 +105,6 @@ export function clearStaffSession(): void {
   memorySession = null;
   try {
     localStorage.removeItem(SESSION_KEY);
-    localStorage.removeItem(LEGACY_SUPERVISOR_KEY);
     localStorage.removeItem(EXPIRED_MARKER_KEY);
   } catch {
     // Nothing else is required when browser storage is unavailable.

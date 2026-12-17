@@ -1,7 +1,8 @@
-import type { LoginRequest, StaffRole, StaffSession } from "@shared/types/auth";
+import type { LoginRequest, StaffSession } from "../types/auth";
 import { clearStaffSession, setStaffSession } from "../utils/authStore";
-import { apiRequest } from "@shared/api/httpClient";
-import { isStaffLoginResponse, isUnknownResponse } from "@shared/api/apiSchemas";
+import { apiRequest } from "./httpClient";
+import { isStaffLoginResponse, isUnknownResponse } from "./apiSchemas";
+import { authenticateMockAccount } from "./platformStore";
 
 const MOCK_API = import.meta.env.VITE_MOCK_API === "true";
 
@@ -10,32 +11,29 @@ function handleStaffUnauthorized(): void {
   window.dispatchEvent(new Event("yeroomind:session-expired"));
 }
 
-export async function loginStaff(
-  request: LoginRequest,
-  role: StaffRole,
-): Promise<StaffSession> {
+export async function loginStaff(request: LoginRequest): Promise<StaffSession> {
   if (MOCK_API) {
-    await new Promise<void>((resolve) => window.setTimeout(resolve, 300));
-    if (!request.email || !request.password) {
+    await new Promise<void>((resolve) => window.setTimeout(resolve, 250));
+    if (!request.email.trim() || !request.password) {
       throw {
         status: 400,
         code: "REQUEST_FAILED",
         message: "Email and password are required.",
       };
     }
+
+    const user = authenticateMockAccount(request.email, request.password);
     return setStaffSession({
-      name: "Meron Tadesse",
-      email: request.email,
-      role,
+      userId: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      officeId: user.officeId,
       expiresAt: Date.now() + 12 * 60 * 60 * 1000,
     });
   }
 
-  const result = await apiRequest<{
-    name: string;
-    email: string;
-    role: StaffRole;
-  }>(
+  const result = await apiRequest(
     "/auth/login",
     {
       method: "POST",
@@ -44,15 +42,13 @@ export async function loginStaff(
     isStaffLoginResponse,
     handleStaffUnauthorized,
   );
-  if (result.role !== role) {
-    throw {
-      status: 403,
-      code: "FORBIDDEN",
-      message: "This account does not have the requested role.",
-    };
-  }
+
   return setStaffSession({
-    ...result,
+    userId: result.userId,
+    name: result.name,
+    email: result.email,
+    role: result.role,
+    officeId: result.officeId ?? null,
     expiresAt: Date.now() + 12 * 60 * 60 * 1000,
   });
 }

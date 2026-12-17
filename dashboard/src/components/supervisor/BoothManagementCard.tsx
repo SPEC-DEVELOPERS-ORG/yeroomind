@@ -1,7 +1,7 @@
 import { CircleSlash, PauseCircle, PlayCircle, Settings2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { Booth, BoothStatus, Service } from "@shared/types";
-import { SECTION_HOVER, statusTone } from "@shared/utils/styles";
+import type { Booth, BoothStatus, Service } from "../../types";
+import { SECTION_HOVER, statusTone } from "../../utils/styles";
 import Card from "../common/Card";
 
 export interface BoothManagementCardProps {

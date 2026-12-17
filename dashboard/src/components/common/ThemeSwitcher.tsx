@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Laptop2, Moon, Sun } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useTheme, type ThemePreference } from "@shared/contexts/themeContext";
+import { useTheme, type ThemePreference } from "../../contexts/themeContext";
 
 const preferences: ThemePreference[] = ["light", "dark", "system"];
 

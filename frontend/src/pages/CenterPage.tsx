@@ -12,21 +12,14 @@ import {
   UsersRound,
 } from "lucide-react";
 import { getCenter } from "../api/citizenApi";
-import { subscribeQueueChanges } from "@shared/api/queueEngine";
-import type { Center, Service } from "@shared/types";
-import { resolveServiceCardName } from "@shared/utils/validation";
+import { subscribeQueueChanges } from "../api/queueEngine";
+import type { Center, Service } from "../types";
+import { resolveServiceCardName } from "../utils/validation";
 import { readStoredTicketAccess } from "../utils/ticketStorage";
-import { extractErrorMessage } from "@shared/utils/errorMessage";
-import { SECTION_HOVER } from "@shared/utils/styles";
+import { extractErrorMessage } from "../utils/errorMessage";
+import { SECTION_HOVER } from "../utils/styles";
 import CitizenLayout from "../layouts/CitizenLayout";
-import DocumentChecklist from "../components/citizen/DocumentChecklist";
 import ServiceSelectionCard from "../components/citizen/ServiceSelectionCard";
-
-const DEFAULT_READINESS_DOCS = [
-  "Existing ID",
-  "Birth certificate",
-  "Residency proof",
-];
 
 export default function CenterPage() {
   const { centerCode = "JM-NID-01" } = useParams<{ centerCode: string }>();
@@ -36,7 +29,6 @@ export default function CenterPage() {
   const [services, setServices] = useState<Service[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [previewDocs, setPreviewDocs] = useState<Record<string, boolean>>({});
   const storedTicket = readStoredTicketAccess();
 
   useEffect(() => {
@@ -111,11 +103,6 @@ export default function CenterPage() {
       </CitizenLayout>
     );
   }
-
-  const checklistDocuments =
-    services[0]?.requiredDocs && services[0].requiredDocs.length > 0
-      ? services[0].requiredDocs
-      : DEFAULT_READINESS_DOCS;
 
   return (
     <CitizenLayout
@@ -210,7 +197,7 @@ export default function CenterPage() {
               </span>
             </div>
 
-            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">
+            <h1 className="mt-4 font-heading text-3xl font-normal tracking-tight text-[#111827] sm:text-5xl">
               {t("center.heroHeadingLead")}{" "}
               <span className="text-[#BE185D]">
                 {t("center.heroHeadingEmphasis")}
@@ -256,40 +243,6 @@ export default function CenterPage() {
               </dd>
             </div>
           </dl>
-        </div>
-
-        {/* 3-step citizen onboarding workflow */}
-        <div className="mt-8 grid gap-4 border-t border-gray-100 pt-6 sm:grid-cols-3">
-          <div
-            className={`rounded-xl border border-gray-200 bg-[#FAFAFC] p-4 ${SECTION_HOVER}`}
-          >
-            <p className="text-sm font-bold text-[#111827]">
-              {t("center.steps.chooseTitle")}
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-gray-600">
-              {t("center.steps.chooseBody")}
-            </p>
-          </div>
-          <div
-            className={`rounded-xl border border-gray-200 bg-[#FAFAFC] p-4 ${SECTION_HOVER}`}
-          >
-            <p className="text-sm font-bold text-[#111827]">
-              {t("center.steps.joinTitle")}
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-gray-600">
-              {t("center.steps.joinBody")}
-            </p>
-          </div>
-          <div
-            className={`rounded-xl border border-gray-200 bg-[#FAFAFC] p-4 ${SECTION_HOVER}`}
-          >
-            <p className="text-sm font-bold text-[#111827]">
-              {t("center.steps.arriveTitle")}
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-gray-600">
-              {t("center.steps.arriveBody")}
-            </p>
-          </div>
         </div>
       </motion.section>
 
@@ -350,15 +303,6 @@ export default function CenterPage() {
           </div>
         )}
       </section>
-
-      {/* Pre-Visit Document Readiness Checklist */}
-      <DocumentChecklist
-        documents={checklistDocuments}
-        checked={previewDocs}
-        onToggle={(doc, next) =>
-          setPreviewDocs((current) => ({ ...current, [doc]: next }))
-        }
-      />
     </CitizenLayout>
   );
 }

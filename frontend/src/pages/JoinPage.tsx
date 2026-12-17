@@ -4,18 +4,18 @@ import { motion } from "motion/react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { getCenter, joinService } from "../api/citizenApi";
-import type { Service } from "@shared/types";
+import type { Service } from "../types";
 import CitizenLayout from "../layouts/CitizenLayout";
-import Button from "@shared/components/Button";
-import TextInput from "@shared/components/TextInput";
+import Button from "../components/common/Button";
+import TextInput from "../components/common/TextInput";
 import DocumentChecklist from "../components/citizen/DocumentChecklist";
 import { saveStoredTicketAccess } from "../utils/ticketStorage";
-import { extractErrorMessage } from "@shared/utils/errorMessage";
-import { SECTION_HOVER } from "@shared/utils/styles";
+import { extractErrorMessage } from "../utils/errorMessage";
+import { SECTION_HOVER } from "../utils/styles";
 import {
   isValidPhoneNumber,
   resolveServiceCardName,
-} from "@shared/utils/validation";
+} from "../utils/validation";
 
 export default function JoinPage() {
   const { centerCode = "JM-NID-01", serviceId = "" } = useParams();

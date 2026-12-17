@@ -1,12 +1,9 @@
 import type { ReactNode } from "react";
 import { LogOut, MonitorSpeaker } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import DemoModeControls from "@shared/components/DemoModeControls";
-import type { Center } from "@shared/types";
-import i18n, { changeAppLanguage } from "@shared/utils/i18n";
-import yeroomindLogo from "@shared/assets/images/yeroomind-y-logo.png";
-import { isMockApiEnabled, resetMockData } from "../api/supervisorApi";
-import { getFrontendUrl } from "../utils/appUrls";
+import type { Center } from "../types";
+import i18n, { changeAppLanguage } from "../utils/i18n";
+import yeroomindLogo from "../assets/images/yeroomind-y-logo.png";
 import A4Poster from "../components/poster/A4Poster";
 import ThemeSwitcher from "../components/common/ThemeSwitcher";
 
@@ -53,26 +50,6 @@ export default function DashboardLayout({
                 <p className="type-brand text-[#111827]">YerooMind</p>
                 <p className="type-meta">{t("supervisor.console")}</p>
               </div>
-            </div>
-
-            {/* Clean Citizen / Supervisor View Switcher */}
-            <div
-              role="group"
-              aria-label={t("nav.viewSwitcher")}
-              className="inline-flex items-center rounded-lg border border-gray-200 bg-[#FAFAFC] p-1"
-            >
-              <a
-                href={`${getFrontendUrl()}/c/${encodeURIComponent(center.code)}`}
-                className="rounded-md px-3 py-1.5 text-xs font-semibold text-gray-700 transition-all duration-200 ease-out hover:text-[#BE185D]"
-              >
-                {t("nav.citizenView")}
-              </a>
-              <span
-                aria-current="page"
-                className="rounded-md bg-[#BE185D] px-3 py-1.5 text-xs font-semibold text-white shadow-xs"
-              >
-                {t("nav.supervisorView")}
-              </span>
             </div>
           </div>
 
@@ -131,14 +108,6 @@ export default function DashboardLayout({
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         {children}
       </main>
-
-      <DemoModeControls
-        isMockApi={isMockApiEnabled}
-        onReset={resetMockData}
-        resetRedirectTo="/login?role=SUPERVISOR"
-        displayHref={`${getFrontendUrl()}/display/JM-NID-01`}
-        containerClassName="max-w-7xl"
-      />
     </div>
   );
 }

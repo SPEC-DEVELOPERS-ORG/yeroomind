@@ -1,4 +1,5 @@
 import { Navigate, createBrowserRouter } from "react-router-dom";
+import OfficesPage from "../pages/OfficesPage";
 import CenterPage from "../pages/CenterPage";
 import JoinPage from "../pages/JoinPage";
 import TrackerPage from "../pages/TrackerPage";
@@ -8,7 +9,7 @@ import NotFoundPage from "../pages/NotFoundPage";
 export const router = createBrowserRouter([
   {
     path: "/",
-    element: <Navigate to="/c/JM-NID-01" replace />,
+    element: <OfficesPage />,
   },
   {
     path: "/c/:centerCode",

@@ -5,7 +5,7 @@ import type {
   PublicQueueData,
   Service,
   Token,
-} from "@shared/types";
+} from "../types";
 import {
   engineCancelByCitizen,
   engineGetCenter,
@@ -14,7 +14,7 @@ import {
   engineJoin,
   enginePublicQueue,
   engineRescheduleByCitizen,
-} from "@shared/api/queueEngine";
+} from "../api/queueEngine";
 import {
   clearStoredTicketAccess,
   readStoredTicketAccess,
