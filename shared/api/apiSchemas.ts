@@ -2,9 +2,11 @@ import type {
   Booth,
   Center,
   CenterAnnouncement,
+  CitizenNotification,
   DailyStats,
   JoinResponse,
   Office,
+  PreparingSummary,
   PublicQueueData,
   QueueAutomationConfig,
   QueueCall,
@@ -12,7 +14,13 @@ import type {
   QueueEventType,
   Service,
   ServiceQueueSummary,
+  ServiceRequest,
+  ServiceRequestAuditEntry,
+  ServiceRequestDetail,
+  ServiceRequestStatus,
+  SubmitServiceRequestResponse,
   SupervisorData,
+  TicketVisitPhase,
   Token,
   TokenStatus,
 } from "../types";
@@ -50,6 +58,23 @@ const QUEUE_EVENT_TYPES: QueueEventType[] = [
   "SERVICE_CLOSED",
   "SERVICE_UPDATED",
   "CONFIG_UPDATED",
+  "REQUEST_SUBMITTED",
+  "REQUEST_APPROVED",
+  "REQUEST_REJECTED",
+  "REQUEST_PREPARING",
+  "REQUEST_READY_FOR_PICKUP",
+  "REQUEST_COMPLETED",
+  "NOTIFICATION_READY",
+  "NOTIFICATION_COME_ON",
+];
+
+const SERVICE_REQUEST_STATUSES: ServiceRequestStatus[] = [
+  "PENDING",
+  "APPROVED",
+  "REJECTED",
+  "PREPARING",
+  "READY_FOR_PICKUP",
+  "COMPLETED",
 ];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -164,7 +189,11 @@ export const isToken: ResponseGuard<Token> = (value): value is Token =>
   isNullableString(value.startedAt) &&
   isNullableString(value.completedAt) &&
   (value.applicantName === undefined || isString(value.applicantName)) &&
-  (value.phoneLast4 === undefined || isString(value.phoneLast4));
+  (value.phoneLast4 === undefined || isString(value.phoneLast4)) &&
+  (value.requestId === undefined || isString(value.requestId)) &&
+  (value.visitPhase === undefined ||
+    value.visitPhase === "BIOMETRIC" ||
+    value.visitPhase === "PICKUP");
 
 export const isTokenOrNull: ResponseGuard<Token | null> = (
   value,
@@ -188,6 +217,7 @@ export const isQueueEvent: ResponseGuard<QueueEvent> = (
   QUEUE_EVENT_TYPES.includes(value.type as QueueEventType) &&
   (value.actor === "AUTOMATION" ||
     value.actor === "SUPERVISOR" ||
+    value.actor === "STAFF" ||
     value.actor === "CITIZEN") &&
   isNullableString(value.serviceId) &&
   isNullableString(value.tokenCode) &&
@@ -266,6 +296,7 @@ export const isSupervisorData: ResponseGuard<SupervisorData> = (
   isArrayOf(value.tokens, isToken) &&
   isArrayOf(value.queues, isServiceQueueSummary) &&
   isArrayOf(value.events, isQueueEvent) &&
+  (value.requests === undefined || isServiceRequestList(value.requests)) &&
   isQueueAutomationConfig(value.config) &&
   isFiniteNumber(value.version) &&
   isString(value.generatedAt);
@@ -359,6 +390,110 @@ export const isServiceList: ResponseGuard<Service[]> = (
 
 export const isBoothList: ResponseGuard<Booth[]> = (value): value is Booth[] =>
   isArrayOf(value, isBooth);
+
+function isVisitPhase(value: unknown): value is TicketVisitPhase {
+  return value === "BIOMETRIC" || value === "PICKUP";
+}
+
+export const isServiceRequestStatus: ResponseGuard<ServiceRequestStatus> = (
+  value,
+): value is ServiceRequestStatus =>
+  isString(value) &&
+  SERVICE_REQUEST_STATUSES.includes(value as ServiceRequestStatus);
+
+export const isCitizenNotification: ResponseGuard<CitizenNotification> = (
+  value,
+): value is CitizenNotification =>
+  isRecord(value) &&
+  isString(value.id) &&
+  (value.stage === "READY" || value.stage === "COME_ON") &&
+  isVisitPhase(value.visitPhase) &&
+  isString(value.title) &&
+  isString(value.message) &&
+  isNullableString(value.tokenCode) &&
+  (value.boothNumber === null || isFiniteNumber(value.boothNumber)) &&
+  isString(value.createdAt);
+
+export const isServiceRequestAuditEntry: ResponseGuard<ServiceRequestAuditEntry> =
+  (value): value is ServiceRequestAuditEntry =>
+    isRecord(value) &&
+    isString(value.id) &&
+    isString(value.at) &&
+    (value.fromStatus === null || isServiceRequestStatus(value.fromStatus)) &&
+    isServiceRequestStatus(value.toStatus) &&
+    isString(value.actorName) &&
+    (value.actorRole === "CITIZEN" ||
+      value.actorRole === "AUTOMATION" ||
+      (isString(value.actorRole) &&
+        STAFF_ROLES.has(value.actorRole as StaffRole))) &&
+    (value.note === undefined || isString(value.note));
+
+const isPreparingSummary: ResponseGuard<PreparingSummary> = (
+  value,
+): value is PreparingSummary =>
+  isRecord(value) &&
+  isString(value.citizenName) &&
+  isString(value.serviceLabel) &&
+  value.statusLabel === "Preparing";
+
+export const isServiceRequest: ResponseGuard<ServiceRequest> = (
+  value,
+): value is ServiceRequest =>
+  isRecord(value) &&
+  isString(value.id) &&
+  isString(value.requestCode) &&
+  isString(value.centerId) &&
+  isString(value.centerCode) &&
+  isString(value.centerName) &&
+  isString(value.serviceId) &&
+  isString(value.serviceName) &&
+  isNullableString(value.pickupServiceId) &&
+  isString(value.applicantName) &&
+  isString(value.phone) &&
+  isString(value.phoneLast4) &&
+  value.docsConfirmed === true &&
+  isStringArray(value.confirmedDocs) &&
+  isServiceRequestStatus(value.status) &&
+  isNullableString(value.rejectionReason) &&
+  isNullableString(value.biometricTokenId) &&
+  isNullableString(value.biometricTokenCode) &&
+  isNullableString(value.pickupTokenId) &&
+  isNullableString(value.pickupTokenCode) &&
+  isNullableString(value.activeTokenId) &&
+  (value.preparingSummary === null ||
+    isPreparingSummary(value.preparingSummary)) &&
+  isArrayOf(value.notifications, isCitizenNotification) &&
+  isArrayOf(value.auditHistory, isServiceRequestAuditEntry) &&
+  isNullableString(value.reviewedBy) &&
+  isNullableString(value.reviewedAt) &&
+  isNullableString(value.preparingStartedAt) &&
+  isNullableString(value.readyForPickupAt) &&
+  isNullableString(value.completedBy) &&
+  isNullableString(value.completedAt) &&
+  isString(value.createdAt) &&
+  isString(value.updatedAt);
+
+export const isServiceRequestList: ResponseGuard<ServiceRequest[]> = (
+  value,
+): value is ServiceRequest[] => isArrayOf(value, isServiceRequest);
+
+export const isSubmitServiceRequestResponse: ResponseGuard<SubmitServiceRequestResponse> =
+  (value): value is SubmitServiceRequestResponse =>
+    isRecord(value) &&
+    isString(value.requestId) &&
+    isString(value.requestCode) &&
+    isServiceRequestStatus(value.status) &&
+    isString(value.accessSecret) &&
+    isServiceRequest(value.request);
+
+export const isServiceRequestDetail: ResponseGuard<ServiceRequestDetail> = (
+  value,
+): value is ServiceRequestDetail =>
+  isRecord(value) &&
+  isServiceRequest(value.request) &&
+  isTokenOrNull(value.activeToken) &&
+  isTokenOrNull(value.biometricToken) &&
+  isTokenOrNull(value.pickupToken);
 
 export const isUnknownResponse: ResponseGuard<unknown> = (
   value,

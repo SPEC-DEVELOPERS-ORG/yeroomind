@@ -198,6 +198,7 @@
     "services": "አገልግሎቶች",
     "tabs": {
       "overview": "ቀጥታ ወረፋ",
+      "requests": "የአገልግሎት ጥያቄዎች",
       "services": "አገልግሎቶች",
       "activity": "እንቅስቃሴ"
     },
@@ -295,11 +296,20 @@
       "SERVICE_PAUSED": "አገልግሎት ቆመ",
       "SERVICE_CLOSED": "አገልግሎት ተዘጋ",
       "SERVICE_UPDATED": "አገልግሎት ተሻሽሏል",
-      "CONFIG_UPDATED": "አውቶሜሽን ተሻሽሏል"
+      "CONFIG_UPDATED": "አውቶሜሽን ተሻሽሏል",
+      "REQUEST_SUBMITTED": "የአገልግሎት ጥያቄ ቀርቧል",
+      "REQUEST_APPROVED": "ጥያቄ ጸድቋል (ትኬት 1 ተሰጥቷል)",
+      "REQUEST_REJECTED": "ጥያቄ ውድቅ ተደርጓል",
+      "REQUEST_PREPARING": "መታወቂያ በዝግጅት ላይ",
+      "REQUEST_READY_FOR_PICKUP": "መታወቂያ ለመውሰድ ዝግጁ (ትኬት 2 ተሰጥቷል)",
+      "REQUEST_COMPLETED": "የመታወቂያ አገልግሎት ተጠናቋል",
+      "NOTIFICATION_READY": "የዝግጁነት ማሳወቂያ ተልኳል",
+      "NOTIFICATION_COME_ON": "የመቅረብ ጥሪ ማሳወቂያ ተልኳል"
     },
     "actor": {
       "AUTOMATION": "አውቶሜሽን",
       "SUPERVISOR": "ተቆጣጣሪ",
+      "STAFF": "ሰራተኛ",
       "CITIZEN": "ዜጋ"
     },
     "confirm": {
