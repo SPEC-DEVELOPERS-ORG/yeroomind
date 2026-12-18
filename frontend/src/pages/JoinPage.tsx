@@ -3,13 +3,13 @@ import { ArrowLeft, LoaderCircle, ShieldCheck } from "lucide-react";
 import { motion } from "motion/react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { getCenter, joinService } from "../api/citizenApi";
+import { getCenter, submitServiceRequest } from "../api/citizenApi";
 import type { Service } from "@shared/types";
 import CitizenLayout from "../layouts/CitizenLayout";
 import Button from "@shared/components/common/Button";
 import TextInput from "@shared/components/common/TextInput";
 import DocumentChecklist from "../components/citizen/DocumentChecklist";
-import { saveStoredTicketAccess } from "../utils/ticketStorage";
+import { saveStoredRequestAccess } from "../utils/ticketStorage";
 import { extractErrorMessage } from "@shared/utils/errorMessage";
 import { SECTION_HOVER } from "@shared/utils/styles";
 import {
@@ -76,19 +76,20 @@ export default function JoinPage() {
     setSubmitting(true);
     setError(null);
     try {
-      const result = await joinService(service.id, {
+      const result = await submitServiceRequest(service.id, {
         applicantName: applicantName.trim(),
         phone: phone.trim(),
         docsConfirmed: true,
+        confirmedDocs: service.requiredDocs,
       });
 
-      saveStoredTicketAccess({
-        tokenId: result.tokenId,
+      saveStoredRequestAccess({
+        requestId: result.requestId,
+        requestCode: result.requestCode,
         accessSecret: result.accessSecret,
-        tokenCode: result.tokenCode,
         centerCode,
       });
-      navigate(`/ticket/${encodeURIComponent(result.tokenId)}`);
+      navigate(`/request/${encodeURIComponent(result.requestId)}`);
     } catch (joinError) {
       setError(extractErrorMessage(joinError, t("join.submitError")));
     } finally {
@@ -257,6 +258,12 @@ export default function JoinPage() {
                 </p>
               )}
 
+              <p className="rounded-lg border border-pink-200 bg-pink-50 px-3.5 py-2.5 text-xs font-medium text-[#9D174D]">
+                Staff review your request first. Once approved, your Biometric
+                Ticket (Visit 1) is issued, and Pickup Ticket 2 follows when your
+                ID card is ready.
+              </p>
+
               <Button
                 type="submit"
                 disabled={!canJoin || submitting}
@@ -267,7 +274,7 @@ export default function JoinPage() {
                 ) : (
                   <ShieldCheck size={18} aria-hidden="true" />
                 )}
-                {submitting ? t("join.joining") : t("join.confirmJoin")}
+                {submitting ? "Submitting Request..." : "Submit Service Request"}
               </Button>
             </form>
           </section>
