@@ -1,5 +1,6 @@
 import { Navigate, createBrowserRouter } from "react-router-dom";
 import LoginPage from "../pages/LoginPage";
+import OfficeManagerPage from "../pages/OfficeManagerPage";
 import SuperAdminPage from "../pages/SuperAdminPage";
 import SupervisorDashboardPage from "../pages/SupervisorDashboardPage";
 import RolePlaceholderPage from "../pages/RolePlaceholderPage";
@@ -27,11 +28,7 @@ export const router = createBrowserRouter([
     path: "/manager",
     element: (
       <ProtectedRoute role="OFFICE_MANAGER">
-        <RolePlaceholderPage
-          title="Office Manager Workspace"
-          subtitle="Office Administration"
-          description="Signed in as Office Manager. Staff management, dynamic service configuration (including Printed ID Pickup), and booth assignment will be enabled in Phase 3."
-        />
+        <OfficeManagerPage />
       </ProtectedRoute>
     ),
   },
