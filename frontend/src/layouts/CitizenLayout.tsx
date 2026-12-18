@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { Token } from "../types";
+import type { Token } from "@shared/types";
 import CitizenNavbar from "../components/citizen/CitizenNavbar";
 
 export interface CitizenLayoutProps {

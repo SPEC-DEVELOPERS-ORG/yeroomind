@@ -12,12 +12,12 @@ import {
   UsersRound,
 } from "lucide-react";
 import { getCenter } from "../api/citizenApi";
-import { subscribeQueueChanges } from "../api/queueEngine";
-import type { Center, Service } from "../types";
-import { resolveServiceCardName } from "../utils/validation";
+import { subscribeQueueChanges } from "@shared/api/queueEngine";
+import type { Center, Service } from "@shared/types";
+import { resolveServiceCardName } from "@shared/utils/validation";
 import { readStoredTicketAccess } from "../utils/ticketStorage";
-import { extractErrorMessage } from "../utils/errorMessage";
-import { SECTION_HOVER } from "../utils/styles";
+import { extractErrorMessage } from "@shared/utils/errorMessage";
+import { SECTION_HOVER } from "@shared/utils/styles";
 import CitizenLayout from "../layouts/CitizenLayout";
 import ServiceSelectionCard from "../components/citizen/ServiceSelectionCard";
 

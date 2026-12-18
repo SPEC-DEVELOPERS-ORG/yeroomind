@@ -9,11 +9,11 @@ import {
   UsersRound,
 } from "lucide-react";
 import { getCenters } from "../api/citizenApi";
-import type { Center } from "../types";
-import { extractErrorMessage } from "../utils/errorMessage";
-import { SECTION_HOVER } from "../utils/styles";
+import type { Center } from "@shared/types";
+import { extractErrorMessage } from "@shared/utils/errorMessage";
+import { SECTION_HOVER } from "@shared/utils/styles";
 import CitizenLayout from "../layouts/CitizenLayout";
-import TextInput from "../components/common/TextInput";
+import TextInput from "@shared/components/common/TextInput";
 
 export default function OfficesPage() {
   const navigate = useNavigate();
