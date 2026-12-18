@@ -4,16 +4,23 @@ import type {
   JoinResponse,
   PublicQueueData,
   Service,
+  ServiceRequest,
+  ServiceRequestDetail,
+  SubmitServiceRequestPayload,
+  SubmitServiceRequestResponse,
   Token,
 } from "@shared/types";
 import {
   mockCancelToken,
   mockGetCenter,
+  mockGetCenterServiceRequests,
   mockGetCenters,
   mockGetPublicQueue,
+  mockGetServiceRequest,
   mockGetToken,
   mockJoinService,
   mockRescheduleToken,
+  mockSubmitServiceRequest,
   resetMockCitizenData,
 } from "./mockCitizenApi";
 import { apiRequest } from "@shared/api/httpClient";
@@ -22,6 +29,9 @@ import {
   isCenterResponse,
   isJoinResponse,
   isPublicQueueData,
+  isServiceRequestDetail,
+  isServiceRequestList,
+  isSubmitServiceRequestResponse,
   isToken,
 } from "@shared/api/apiSchemas";
 import { resetQueueEngine } from "@shared/api/queueEngine";
@@ -111,6 +121,48 @@ export function rescheduleToken(
         `/tokens/${encodeURIComponent(tokenId)}/reschedule`,
         { method: "PATCH", headers },
         isToken,
+      );
+}
+
+export function submitServiceRequest(
+  serviceId: string,
+  payload: SubmitServiceRequestPayload,
+): Promise<SubmitServiceRequestResponse> {
+  return MOCK_API
+    ? mockSubmitServiceRequest(serviceId, payload)
+    : apiRequest<SubmitServiceRequestResponse>(
+        `/services/${encodeURIComponent(serviceId)}/requests`,
+        {
+          method: "POST",
+          body: JSON.stringify(payload),
+        },
+        isSubmitServiceRequestResponse,
+      );
+}
+
+export function getServiceRequest(
+  requestId: string,
+  accessSecret: string,
+): Promise<ServiceRequestDetail> {
+  const headers = { "X-Access-Secret": accessSecret };
+  return MOCK_API
+    ? mockGetServiceRequest(requestId, accessSecret)
+    : apiRequest<ServiceRequestDetail>(
+        `/requests/${encodeURIComponent(requestId)}`,
+        { headers },
+        isServiceRequestDetail,
+      );
+}
+
+export function getCenterServiceRequests(
+  centerCode: string,
+): Promise<ServiceRequest[]> {
+  return MOCK_API
+    ? mockGetCenterServiceRequests(centerCode)
+    : apiRequest<ServiceRequest[]>(
+        `/centers/${encodeURIComponent(centerCode)}/requests`,
+        {},
+        isServiceRequestList,
       );
 }
 
