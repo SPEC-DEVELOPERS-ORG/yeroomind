@@ -7,7 +7,7 @@ import yeroomindLogo from "@shared/assets/images/yeroomind-y-logo.png";
 import A4Poster from "../components/poster/A4Poster";
 import ThemeSwitcher from "@shared/components/common/ThemeSwitcher";
 
-export type SupervisorTab = "overview" | "services" | "activity";
+export type SupervisorTab = "overview" | "requests" | "services" | "activity";
 
 export interface DashboardLayoutProps {
   center: Center;
@@ -16,6 +16,7 @@ export interface DashboardLayoutProps {
   onSignOut: () => void;
   posterUrl: string;
   displayUrl: string;
+  pendingRequestCount?: number;
   children: ReactNode;
 }
 
@@ -26,6 +27,7 @@ export default function DashboardLayout({
   onSignOut,
   posterUrl,
   displayUrl,
+  pendingRequestCount = 0,
   children,
 }: DashboardLayoutProps) {
   const { t } = useTranslation();
@@ -91,17 +93,24 @@ export default function DashboardLayout({
         aria-label={t("supervisor.navigation")}
       >
         <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 sm:px-6 lg:px-8">
-          {(["overview", "services", "activity"] as const).map((item) => (
-            <button
-              key={item}
-              type="button"
-              aria-pressed={tab === item}
-              onClick={() => onTabChange(item)}
-              className={`min-h-12 border-b-2 px-4 text-sm font-semibold transition-colors ${tab === item ? "border-[#BE185D] text-[#BE185D]" : "border-transparent text-gray-600 hover:text-[#111827]"}`}
-            >
-              {t(`supervisor.tabs.${item}`)}
-            </button>
-          ))}
+          {(["overview", "requests", "services", "activity"] as const).map(
+            (item) => (
+              <button
+                key={item}
+                type="button"
+                aria-pressed={tab === item}
+                onClick={() => onTabChange(item)}
+                className={`inline-flex min-h-12 items-center gap-2 whitespace-nowrap border-b-2 px-4 text-sm font-semibold transition-colors ${tab === item ? "border-[#BE185D] text-[#BE185D]" : "border-transparent text-gray-600 hover:text-[#111827]"}`}
+              >
+                <span>{t(`supervisor.tabs.${item}`)}</span>
+                {item === "requests" && pendingRequestCount > 0 && (
+                  <span className="rounded-full bg-amber-100 px-2 py-0.5 font-mono text-[11px] font-bold text-amber-900">
+                    {pendingRequestCount}
+                  </span>
+                )}
+              </button>
+            ),
+          )}
         </div>
       </nav>
 
