@@ -6,7 +6,7 @@ export interface DisplayLayoutProps {
 }
 
 export default function DisplayLayout({
-  className = "display-shell flex min-h-dvh flex-col text-slate-100 lg:h-dvh lg:min-h-0 lg:overflow-hidden",
+  className = "display-shell flex min-h-dvh flex-col text-slate-100",
   children,
 }: DisplayLayoutProps) {
   return <main className={className}>{children}</main>;
