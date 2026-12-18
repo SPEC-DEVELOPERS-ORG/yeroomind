@@ -2,9 +2,14 @@ import type {
   Booth,
   BoothStatus,
   CenterAnnouncement,
+  CitizenNotificationStage,
   PublicQueueData,
   QueueAutomationConfig,
   Service,
+  ServiceRequest,
+  ServiceRequestDecisionPayload,
+  ServiceRequestDetail,
+  ServiceRequestProgressPayload,
   ServiceStatus,
   ServiceUpdate,
   SupervisorData,
@@ -12,9 +17,13 @@ import type {
   Token,
 } from "@shared/types";
 import {
+  engineAdvanceServiceRequest,
   engineCallNext,
   engineGetCenter,
+  engineListServiceRequests,
   enginePublicQueue,
+  engineReviewServiceRequest,
+  engineSendRequestNotification,
   engineSetBoothStatus,
   engineSetServiceStatus,
   engineSupervisorData,
@@ -93,4 +102,36 @@ export async function mockUpdateAnnouncement(
 export async function mockGetCenterSummary(centerCode: string) {
   await wait();
   return engineGetCenter(centerCode);
+}
+
+export async function mockListServiceRequests(
+  centerCode?: string,
+): Promise<ServiceRequest[]> {
+  await wait(120);
+  return engineListServiceRequests(centerCode);
+}
+
+export async function mockReviewServiceRequest(
+  requestId: string,
+  payload: ServiceRequestDecisionPayload,
+): Promise<ServiceRequestDetail> {
+  await wait();
+  return engineReviewServiceRequest(requestId, payload);
+}
+
+export async function mockAdvanceServiceRequest(
+  requestId: string,
+  payload: ServiceRequestProgressPayload,
+): Promise<ServiceRequestDetail> {
+  await wait();
+  return engineAdvanceServiceRequest(requestId, payload);
+}
+
+export async function mockSendRequestNotification(
+  requestId: string,
+  stage: CitizenNotificationStage,
+  actorName?: string,
+): Promise<ServiceRequestDetail> {
+  await wait(120);
+  return engineSendRequestNotification(requestId, stage, actorName);
 }
