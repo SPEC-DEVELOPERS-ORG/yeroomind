@@ -2,9 +2,9 @@ import { useNavigate } from "react-router-dom";
 import { LogOut, ShieldCheck } from "lucide-react";
 import { logoutStaff } from "../api/authApi";
 import { getStaffSession } from "../utils/authStore";
-import ThemeSwitcher from "../components/common/ThemeSwitcher";
-import Card from "../components/common/Card";
-import yeroomindLogo from "../assets/images/yeroomind-y-logo.png";
+import ThemeSwitcher from "@shared/components/common/ThemeSwitcher";
+import Card from "@shared/components/common/Card";
+import yeroomindLogo from "@shared/assets/images/yeroomind-y-logo.png";
 
 interface RolePlaceholderPageProps {
   title: string;

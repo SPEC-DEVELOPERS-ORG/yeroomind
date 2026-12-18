@@ -24,16 +24,16 @@ import {
   setOfficeActive,
   type PlatformOverview,
 } from "../api/adminApi";
-import type { StaffUser } from "../types/auth";
-import type { Office } from "../types/center";
+import type { StaffUser } from "@shared/types/auth";
+import type { Office } from "@shared/types/center";
 import { getStaffSession } from "../utils/authStore";
-import { extractErrorMessage } from "../utils/errorMessage";
-import { SECTION_HOVER } from "../utils/styles";
-import Button from "../components/common/Button";
-import Card from "../components/common/Card";
-import TextInput from "../components/common/TextInput";
-import ThemeSwitcher from "../components/common/ThemeSwitcher";
-import yeroomindLogo from "../assets/images/yeroomind-y-logo.png";
+import { extractErrorMessage } from "@shared/utils/errorMessage";
+import { SECTION_HOVER } from "@shared/utils/styles";
+import Button from "@shared/components/common/Button";
+import Card from "@shared/components/common/Card";
+import TextInput from "@shared/components/common/TextInput";
+import ThemeSwitcher from "@shared/components/common/ThemeSwitcher";
+import yeroomindLogo from "@shared/assets/images/yeroomind-y-logo.png";
 
 type AdminFormTab = "office" | "manager";
 

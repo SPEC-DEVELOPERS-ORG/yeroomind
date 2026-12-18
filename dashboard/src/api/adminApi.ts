@@ -1,7 +1,7 @@
-import type { CreateOfficeManagerRequest, StaffUser } from "../types/auth";
-import type { CreateOfficeRequest, Office } from "../types/center";
+import type { CreateOfficeManagerRequest, StaffUser } from "@shared/types/auth";
+import type { CreateOfficeRequest, Office } from "@shared/types/center";
 import { clearStaffSession } from "../utils/authStore";
-import { apiRequest } from "./httpClient";
+import { apiRequest } from "@shared/api/httpClient";
 import {
   createMockOffice,
   createMockOfficeManager,

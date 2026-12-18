@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import ThemeSwitcher from "../components/common/ThemeSwitcher";
+import ThemeSwitcher from "@shared/components/common/ThemeSwitcher";
 
 export interface AuthLayoutProps {
   children: ReactNode;
