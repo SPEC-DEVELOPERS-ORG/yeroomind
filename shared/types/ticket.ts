@@ -1,3 +1,5 @@
+import type { TicketVisitPhase } from "./serviceRequest";
+
 export type TokenStatus =
   | "WAITING"
   | "CALLED"
@@ -41,6 +43,8 @@ export interface Token {
   completedAt: string | null;
   applicantName?: string;
   phoneLast4?: string;
+  requestId?: string;
+  visitPhase?: TicketVisitPhase;
 }
 
 export interface JoinRequest {
