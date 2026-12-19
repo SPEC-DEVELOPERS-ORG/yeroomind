@@ -7,6 +7,7 @@ import Card from "../common/Card";
 export interface BoothManagementCardProps {
   booths: Booth[];
   servicesById: Map<string, Service>;
+  officerNamesById?: Map<string, string>;
   pending: string | null;
   onChangeStatus: (booth: Booth, status: BoothStatus) => void;
 }
@@ -14,6 +15,7 @@ export interface BoothManagementCardProps {
 export default function BoothManagementCard({
   booths,
   servicesById,
+  officerNamesById,
   pending,
   onChangeStatus,
 }: BoothManagementCardProps) {
@@ -28,6 +30,12 @@ export default function BoothManagementCard({
       <ul className="mt-4 space-y-3">
         {booths.map((booth) => {
           const service = servicesById.get(booth.serviceId);
+          const customLabel = booth.label?.trim();
+          const title =
+            customLabel || `${t("supervisor.booth")} ${booth.boothNumber}`;
+          const assignedOfficer = booth.assignedOfficerId
+            ? officerNamesById?.get(booth.assignedOfficerId)
+            : undefined;
           return (
             <li
               key={booth.id}
@@ -35,7 +43,7 @@ export default function BoothManagementCard({
             >
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <p className="flex items-center gap-2 font-bold text-[#111827]">
+                  <p className="flex flex-wrap items-center gap-2 font-bold text-[#111827]">
                     <span
                       className={`size-2 rounded-full ${
                         booth.status === "ACTIVE"
@@ -46,9 +54,17 @@ export default function BoothManagementCard({
                       }`}
                       aria-hidden="true"
                     />
-                    {t("supervisor.booth")} {booth.boothNumber}
+                    <span>{title}</span>
+                    {customLabel && (
+                      <span className="rounded bg-white px-1.5 py-0.5 font-mono text-[10px] font-semibold text-gray-500 border border-gray-200">
+                        #{String(booth.boothNumber).padStart(2, "0")}
+                      </span>
+                    )}
                   </p>
-                  <p className="type-meta mt-0.5">{service?.name ?? "—"}</p>
+                  <p className="type-meta mt-0.5">
+                    {service?.name ?? "—"}
+                    {assignedOfficer ? ` · ${assignedOfficer}` : ""}
+                  </p>
                 </div>
                 <span
                   className={`rounded-full px-2 py-1 text-[0.6875rem] font-black uppercase tracking-wide ${statusTone(booth.status)}`}
