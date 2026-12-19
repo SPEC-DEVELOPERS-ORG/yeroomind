@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { ServiceRequest, Token } from "@shared/types";
+import type { ServiceRequest, Token } from "../types";
 import CitizenNavbar from "../components/citizen/CitizenNavbar";
 
 export interface CitizenLayoutProps {

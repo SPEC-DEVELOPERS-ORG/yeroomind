@@ -14,12 +14,12 @@ import {
   resetOfficeStaffPassword,
   setOfficeStaffActive,
 } from "../../api/managerApi";
-import type { OfficeStaffRole, StaffUser } from "@shared/types/auth";
-import Button from "@shared/components/common/Button";
-import Card from "@shared/components/common/Card";
-import TextInput from "@shared/components/common/TextInput";
-import { extractErrorMessage } from "@shared/utils/errorMessage";
-import { SECTION_HOVER } from "@shared/utils/styles";
+import type { OfficeStaffRole, StaffUser } from "../../types/auth";
+import Button from "../common/Button";
+import Card from "../common/Card";
+import TextInput from "../common/TextInput";
+import { extractErrorMessage } from "../../utils/errorMessage";
+import { SECTION_HOVER } from "../../utils/styles";
 
 interface ManagerStaffSectionProps {
   officeId: string;

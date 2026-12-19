@@ -15,12 +15,12 @@ import {
   setOfficeServiceStatus,
   updateOfficeService,
 } from "../../api/managerApi";
-import type { Service, ServiceStatus } from "@shared/types/service";
-import Button from "@shared/components/common/Button";
-import Card from "@shared/components/common/Card";
-import TextInput from "@shared/components/common/TextInput";
-import { extractErrorMessage } from "@shared/utils/errorMessage";
-import { SECTION_HOVER, statusTone } from "@shared/utils/styles";
+import type { Service, ServiceStatus } from "../../types/service";
+import Button from "../common/Button";
+import Card from "../common/Card";
+import TextInput from "../common/TextInput";
+import { extractErrorMessage } from "../../utils/errorMessage";
+import { SECTION_HOVER, statusTone } from "../../utils/styles";
 
 interface ManagerServicesSectionProps {
   officeId: string;

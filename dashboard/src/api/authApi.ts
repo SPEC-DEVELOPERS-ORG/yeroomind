@@ -1,7 +1,7 @@
-import type { LoginRequest, StaffSession } from "@shared/types/auth";
+import type { LoginRequest, StaffSession } from "../types/auth";
 import { clearStaffSession, setStaffSession } from "../utils/authStore";
-import { apiRequest } from "@shared/api/httpClient";
-import { isStaffLoginResponse, isUnknownResponse } from "@shared/api/apiSchemas";
+import { apiRequest } from "./httpClient";
+import { isStaffLoginResponse, isUnknownResponse } from "./apiSchemas";
 import { authenticateMockAccount } from "./platformStore";
 
 const MOCK_API = import.meta.env.VITE_MOCK_API === "true";

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import type { ServiceStatus } from "@shared/types";
+import type { ServiceStatus } from "../../types";
 
 const STATUS_META: Record<
   ServiceStatus,

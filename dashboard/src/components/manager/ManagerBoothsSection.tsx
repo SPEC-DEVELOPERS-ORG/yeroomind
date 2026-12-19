@@ -14,14 +14,14 @@ import {
   setOfficeBoothStatus,
   updateOfficeBooth,
 } from "../../api/managerApi";
-import type { StaffUser } from "@shared/types/auth";
-import type { Booth, BoothStatus } from "@shared/types/booth";
-import type { Service } from "@shared/types/service";
-import Button from "@shared/components/common/Button";
-import Card from "@shared/components/common/Card";
-import TextInput from "@shared/components/common/TextInput";
-import { extractErrorMessage } from "@shared/utils/errorMessage";
-import { SECTION_HOVER, statusTone } from "@shared/utils/styles";
+import type { StaffUser } from "../../types/auth";
+import type { Booth, BoothStatus } from "../../types/booth";
+import type { Service } from "../../types/service";
+import Button from "../common/Button";
+import Card from "../common/Card";
+import TextInput from "../common/TextInput";
+import { extractErrorMessage } from "../../utils/errorMessage";
+import { SECTION_HOVER, statusTone } from "../../utils/styles";
 
 interface ManagerBoothsSectionProps {
   officeId: string;

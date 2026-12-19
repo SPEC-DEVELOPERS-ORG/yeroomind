@@ -4,20 +4,20 @@ import type {
   OfficeStaffRole,
   StaffRole,
   StaffUser,
-} from "@shared/types/auth";
+} from "../types/auth";
 import type {
   Booth,
   BoothStatus,
   BoothUpdate,
   CreateBoothRequest,
-} from "@shared/types/booth";
-import type { CreateOfficeRequest, Office } from "@shared/types/center";
+} from "../types/booth";
+import type { CreateOfficeRequest, Office } from "../types/center";
 import type {
   CreateServiceRequest,
   Service,
   ServiceStatus,
   ServiceUpdate,
-} from "@shared/types/service";
+} from "../types/service";
 
 const STORE_KEY = "yeroomind-platform-store-v1";
 

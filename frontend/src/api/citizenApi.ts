@@ -9,7 +9,7 @@ import type {
   SubmitServiceRequestPayload,
   SubmitServiceRequestResponse,
   Token,
-} from "@shared/types";
+} from "../types";
 import {
   mockCancelToken,
   mockGetCenter,
@@ -23,7 +23,7 @@ import {
   mockSubmitServiceRequest,
   resetMockCitizenData,
 } from "./mockCitizenApi";
-import { apiRequest } from "@shared/api/httpClient";
+import { apiRequest } from "./httpClient";
 import {
   isCenterListResponse,
   isCenterResponse,
@@ -33,8 +33,8 @@ import {
   isServiceRequestList,
   isSubmitServiceRequestResponse,
   isToken,
-} from "@shared/api/apiSchemas";
-import { resetQueueEngine } from "@shared/api/queueEngine";
+} from "./apiSchemas";
+import { resetQueueEngine } from "./queueEngine";
 
 const MOCK_API = import.meta.env.VITE_MOCK_API === "true";
 

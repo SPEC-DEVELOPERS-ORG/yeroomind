@@ -19,11 +19,11 @@ import ManagerBoothsSection from "../components/manager/ManagerBoothsSection";
 import ManagerServicesSection from "../components/manager/ManagerServicesSection";
 import ManagerStaffSection from "../components/manager/ManagerStaffSection";
 import { getStaffSession } from "../utils/authStore";
-import yeroomindLogo from "@shared/assets/images/yeroomind-y-logo.png";
-import Card from "@shared/components/common/Card";
-import ThemeSwitcher from "@shared/components/common/ThemeSwitcher";
-import { extractErrorMessage } from "@shared/utils/errorMessage";
-import { SECTION_HOVER } from "@shared/utils/styles";
+import yeroomindLogo from "../assets/images/yeroomind-y-logo.png";
+import Card from "../components/common/Card";
+import ThemeSwitcher from "../components/common/ThemeSwitcher";
+import { extractErrorMessage } from "../utils/errorMessage";
+import { SECTION_HOVER } from "../utils/styles";
 
 type ManagerTab = "staff" | "services" | "booths";
 

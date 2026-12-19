@@ -1,7 +1,7 @@
 import { Megaphone } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { SECTION_HOVER } from "@shared/utils/styles";
-import Card from "@shared/components/common/Card";
+import { SECTION_HOVER } from "../../utils/styles";
+import Card from "../common/Card";
 
 export interface AnnouncementCardProps {
   value: string;

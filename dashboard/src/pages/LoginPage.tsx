@@ -8,12 +8,12 @@ import {
   getRoleHomePath,
   getStaffSession,
 } from "../utils/authStore";
-import { extractErrorMessage } from "@shared/utils/errorMessage";
-import { SECTION_HOVER } from "@shared/utils/styles";
+import { extractErrorMessage } from "../utils/errorMessage";
+import { SECTION_HOVER } from "../utils/styles";
 import AuthLayout from "../layouts/AuthLayout";
-import Button from "@shared/components/common/Button";
-import TextInput from "@shared/components/common/TextInput";
-import yeroomindLogo from "@shared/assets/images/yeroomind-y-logo.png";
+import Button from "../components/common/Button";
+import TextInput from "../components/common/TextInput";
+import yeroomindLogo from "../assets/images/yeroomind-y-logo.png";
 
 function safeDestination(value: string | null): string | null {
   if (!value) return null;

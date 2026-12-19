@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { io, type Socket } from "socket.io-client";
-import i18n from "@shared/utils/i18n";
+import i18n from "../utils/i18n";
 import { getToken, isMockApiEnabled } from "../api/citizenApi";
-import { subscribeQueueChanges } from "@shared/api/queueEngine";
-import type { Token } from "@shared/types";
+import { subscribeQueueChanges } from "../api/queueEngine";
+import type { Token } from "../types";
 
 const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || "http://localhost:5000";
 

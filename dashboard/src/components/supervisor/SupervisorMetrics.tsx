@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import Card from "@shared/components/common/Card";
+import Card from "../common/Card";
 
 export interface SupervisorMetric {
   label: string;

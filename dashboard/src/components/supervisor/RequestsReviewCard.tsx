@@ -16,12 +16,12 @@ import type {
   ServiceRequest,
   ServiceRequestProgressAction,
   ServiceRequestStatus,
-} from "@shared/types";
-import Button from "@shared/components/common/Button";
-import Card from "@shared/components/common/Card";
-import PreparingRecordCard from "@shared/components/common/PreparingRecordCard";
-import TextInput from "@shared/components/common/TextInput";
-import { REQUEST_STATUS_META, SECTION_HOVER } from "@shared/utils/styles";
+} from "../../types";
+import Button from "../common/Button";
+import Card from "../common/Card";
+import PreparingRecordCard from "../common/PreparingRecordCard";
+import TextInput from "../common/TextInput";
+import { REQUEST_STATUS_META, SECTION_HOVER } from "../../utils/styles";
 
 interface RequestsReviewCardProps {
   requests: ServiceRequest[];

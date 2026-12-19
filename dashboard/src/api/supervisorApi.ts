@@ -13,7 +13,7 @@ import type {
   SupervisorData,
   SupervisorTokenAction,
   Token,
-} from "@shared/types";
+} from "../types";
 import { clearStaffSession } from "../utils/authStore";
 import {
   mockAdvanceServiceRequest,
@@ -29,7 +29,7 @@ import {
   mockUpdateAutomationConfig,
   mockUpdateService,
 } from "./mockSupervisorApi";
-import { apiRequest } from "@shared/api/httpClient";
+import { apiRequest } from "./httpClient";
 import {
   isBooth,
   isCenterAnnouncement,
@@ -40,8 +40,8 @@ import {
   isSupervisorData,
   isToken,
   isTokenOrNull,
-} from "@shared/api/apiSchemas";
-import { resetQueueEngine } from "@shared/api/queueEngine";
+} from "./apiSchemas";
+import { resetQueueEngine } from "./queueEngine";
 
 const MOCK_API = import.meta.env.VITE_MOCK_API === "true";
 

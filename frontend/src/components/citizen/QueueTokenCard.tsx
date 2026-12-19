@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion } from "motion/react";
 import { Building, Clock3, Layers, Ticket, Users } from "lucide-react";
-import type { Token } from "@shared/types";
+import type { Token } from "../../types";
 
 export interface QueueTokenCardProps {
   ticket: Token | null;

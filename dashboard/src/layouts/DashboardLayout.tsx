@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import { LogOut, MonitorSpeaker } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { Center } from "@shared/types";
-import i18n, { changeAppLanguage } from "@shared/utils/i18n";
-import yeroomindLogo from "@shared/assets/images/yeroomind-y-logo.png";
+import type { Center } from "../types";
+import i18n, { changeAppLanguage } from "../utils/i18n";
+import yeroomindLogo from "../assets/images/yeroomind-y-logo.png";
 import A4Poster from "../components/poster/A4Poster";
-import ThemeSwitcher from "@shared/components/common/ThemeSwitcher";
+import ThemeSwitcher from "../components/common/ThemeSwitcher";
 
 export type SupervisorTab = "overview" | "requests" | "services" | "activity";
 

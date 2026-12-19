@@ -8,13 +8,13 @@ import {
   rescheduleToken,
 } from "../api/citizenApi";
 import { useTicketRealtime } from "../hooks/useTicketRealtime";
-import type { Token } from "@shared/types";
+import type { Token } from "../types";
 import CitizenLayout from "../layouts/CitizenLayout";
 import QueueAlertBanner from "../components/citizen/QueueAlertBanner";
 import QueueTokenCard from "../components/citizen/QueueTokenCard";
 import DocumentChecklist from "../components/citizen/DocumentChecklist";
-import { extractErrorMessage } from "@shared/utils/errorMessage";
-import { SECTION_HOVER } from "@shared/utils/styles";
+import { extractErrorMessage } from "../utils/errorMessage";
+import { SECTION_HOVER } from "../utils/styles";
 import {
   readStoredChecklist,
   readStoredTicketAccess,

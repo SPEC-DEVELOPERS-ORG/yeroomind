@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { Check, ClipboardCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { resolveDocumentName } from "@shared/utils/validation";
+import { resolveDocumentName } from "../../utils/validation";
 
 export interface DocumentChecklistProps {
   documents: string[];

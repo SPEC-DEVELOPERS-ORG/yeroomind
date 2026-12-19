@@ -1,17 +1,17 @@
-import type { CreateOfficeStaffRequest, StaffUser } from "@shared/types/auth";
+import type { CreateOfficeStaffRequest, StaffUser } from "../types/auth";
 import type {
   Booth,
   BoothStatus,
   BoothUpdate,
   CreateBoothRequest,
-} from "@shared/types/booth";
-import type { Office } from "@shared/types/center";
+} from "../types/booth";
+import type { Office } from "../types/center";
 import type {
   CreateServiceRequest,
   Service,
   ServiceStatus,
   ServiceUpdate,
-} from "@shared/types/service";
+} from "../types/service";
 import { clearStaffSession } from "../utils/authStore";
 import {
   isBooth,
@@ -22,8 +22,8 @@ import {
   isStaffUser,
   isStaffUserList,
   type ResponseGuard,
-} from "@shared/api/apiSchemas";
-import { apiRequest } from "@shared/api/httpClient";
+} from "./apiSchemas";
+import { apiRequest } from "./httpClient";
 import {
   createMockOfficeBooth,
   createMockOfficeService,

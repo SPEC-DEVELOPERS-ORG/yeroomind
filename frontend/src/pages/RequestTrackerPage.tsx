@@ -7,10 +7,10 @@ import {
   isMockApiEnabled,
   rescheduleToken,
 } from "../api/citizenApi";
-import { subscribeQueueChanges } from "@shared/api/queueEngine";
-import type { ServiceRequestDetail } from "@shared/types";
-import { extractErrorMessage } from "@shared/utils/errorMessage";
-import { SECTION_HOVER } from "@shared/utils/styles";
+import { subscribeQueueChanges } from "../api/queueEngine";
+import type { ServiceRequestDetail } from "../types";
+import { extractErrorMessage } from "../utils/errorMessage";
+import { SECTION_HOVER } from "../utils/styles";
 import CitizenLayout from "../layouts/CitizenLayout";
 import DocumentChecklist from "../components/citizen/DocumentChecklist";
 import QueueAlertBanner from "../components/citizen/QueueAlertBanner";

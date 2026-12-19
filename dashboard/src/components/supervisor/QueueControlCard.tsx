@@ -5,9 +5,9 @@ import type {
   ServiceQueueSummary,
   SupervisorTokenAction,
   Token,
-} from "@shared/types";
-import { SECTION_HOVER, statusTone } from "@shared/utils/styles";
-import Card from "@shared/components/common/Card";
+} from "../../types";
+import { SECTION_HOVER, statusTone } from "../../utils/styles";
+import Card from "../common/Card";
 
 export interface QueueControlCardProps {
   queue: ServiceQueueSummary;

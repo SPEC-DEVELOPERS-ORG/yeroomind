@@ -8,10 +8,10 @@ import {
   PackageCheck,
   XCircle,
 } from "lucide-react";
-import type { ServiceRequest, ServiceRequestStatus } from "@shared/types";
-import PreparingRecordCard from "@shared/components/common/PreparingRecordCard";
-import { dateFormatter, timeFormatter } from "@shared/utils/dateTime";
-import { REQUEST_STATUS_META, SECTION_HOVER } from "@shared/utils/styles";
+import type { ServiceRequest, ServiceRequestStatus } from "../../types";
+import PreparingRecordCard from "../common/PreparingRecordCard";
+import { dateFormatter, timeFormatter } from "../../utils/dateTime";
+import { REQUEST_STATUS_META, SECTION_HOVER } from "../../utils/styles";
 
 interface ServiceRequestStatusCardProps {
   request: ServiceRequest;

@@ -9,7 +9,7 @@ import type {
   SubmitServiceRequestPayload,
   SubmitServiceRequestResponse,
   Token,
-} from "@shared/types";
+} from "../types";
 import {
   engineCancelByCitizen,
   engineGetCenter,
@@ -21,7 +21,7 @@ import {
   enginePublicQueue,
   engineRescheduleByCitizen,
   engineSubmitServiceRequest,
-} from "@shared/api/queueEngine";
+} from "./queueEngine";
 import {
   clearStoredRequestAccess,
   clearStoredTicketAccess,

@@ -1,4 +1,3 @@
-import path from "node:path";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, loadEnv } from "vite";
@@ -52,24 +51,8 @@ export default defineConfig(({ command, mode }) => {
 
   return {
     plugins: [react(), tailwindcss()],
-    resolve: {
-      alias: {
-        "@shared": path.resolve(__dirname, "../shared"),
-        react: path.resolve(__dirname, "./node_modules/react"),
-        "react-dom": path.resolve(__dirname, "./node_modules/react-dom"),
-        "react-router-dom": path.resolve(__dirname, "./node_modules/react-router-dom"),
-        "lucide-react": path.resolve(__dirname, "./node_modules/lucide-react"),
-        motion: path.resolve(__dirname, "./node_modules/motion"),
-        i18next: path.resolve(__dirname, "./node_modules/i18next"),
-        "react-i18next": path.resolve(__dirname, "./node_modules/react-i18next"),
-        "socket.io-client": path.resolve(__dirname, "./node_modules/socket.io-client"),
-      },
-    },
     server: {
       port: 5173,
-      fs: {
-        allow: [path.resolve(__dirname, "..")],
-      },
     },
   };
 });
