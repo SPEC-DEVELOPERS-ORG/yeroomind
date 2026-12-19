@@ -4,5 +4,6 @@ export * from "./booth";
 export * from "./center";
 export * from "./queue";
 export * from "./service";
+export * from "./serviceRequest";
 export * from "./ticket";
 export * from "./stats";

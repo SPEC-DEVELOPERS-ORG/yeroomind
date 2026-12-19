@@ -28,9 +28,18 @@ export interface LoginRequest {
   password: string;
 }
 
+export type OfficeStaffRole = Extract<StaffRole, "SUPERVISOR" | "BOOTH_OFFICER">;
+
 export interface CreateOfficeManagerRequest {
   officeId: string;
   name: string;
   email: string;
   password: string;
+}
+
+export interface CreateOfficeStaffRequest {
+  name: string;
+  email: string;
+  password: string;
+  role: OfficeStaffRole;
 }

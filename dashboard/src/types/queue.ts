@@ -1,6 +1,7 @@
 import type { Booth } from "./booth";
 import type { Center } from "./center";
 import type { Service, ServiceStatus } from "./service";
+import type { ServiceRequest } from "./serviceRequest";
 import type { DailyStats } from "./stats";
 import type { Token, TokenStatus } from "./ticket";
 
@@ -27,9 +28,17 @@ export type QueueEventType =
   | "SERVICE_PAUSED"
   | "SERVICE_CLOSED"
   | "SERVICE_UPDATED"
-  | "CONFIG_UPDATED";
+  | "CONFIG_UPDATED"
+  | "REQUEST_SUBMITTED"
+  | "REQUEST_APPROVED"
+  | "REQUEST_REJECTED"
+  | "REQUEST_PREPARING"
+  | "REQUEST_READY_FOR_PICKUP"
+  | "REQUEST_COMPLETED"
+  | "NOTIFICATION_READY"
+  | "NOTIFICATION_COME_ON";
 
-export type QueueActor = "AUTOMATION" | "SUPERVISOR" | "CITIZEN";
+export type QueueActor = "AUTOMATION" | "SUPERVISOR" | "STAFF" | "CITIZEN";
 
 export interface QueueEvent {
   id: string;
@@ -72,6 +81,7 @@ export interface SupervisorData {
   tokens: Token[];
   queues: ServiceQueueSummary[];
   events: QueueEvent[];
+  requests?: ServiceRequest[];
   config: QueueAutomationConfig;
   version: number;
   generatedAt: string;

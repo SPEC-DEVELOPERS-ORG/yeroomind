@@ -4,38 +4,68 @@ import { useTranslation } from "react-i18next";
 import { Building2, Languages, Ticket } from "lucide-react";
 import i18n, { changeAppLanguage } from "../../utils/i18n";
 import {
+  readStoredRequestAccess,
   readStoredTicketAccess,
+  type StoredRequestAccess,
   type StoredTicketAccess,
 } from "../../utils/ticketStorage";
-import { getToken } from "../../api/citizenApi";
+import { getServiceRequest, getToken } from "../../api/citizenApi";
 import { subscribeQueueChanges } from "../../api/queueEngine";
 import yeroomindLogo from "../../assets/images/yeroomind-y-logo.png";
 import ThemeSwitcher from "../common/ThemeSwitcher";
-import type { Token } from "../../types";
+import { REQUEST_STATUS_META } from "../../utils/styles";
+import type { ServiceRequest, Token } from "../../types";
 
 export interface CitizenNavbarProps {
   currentCenterCode?: string;
   activeToken?: Token | null;
+  activeRequest?: ServiceRequest | null;
 }
 
 export default function CitizenNavbar({
   currentCenterCode = "",
   activeToken,
+  activeRequest,
 }: CitizenNavbarProps) {
   const { t } = useTranslation();
   const [storedAccess, setStoredAccess] = useState<StoredTicketAccess | null>(
     readStoredTicketAccess,
   );
+  const [storedRequest, setStoredRequest] =
+    useState<StoredRequestAccess | null>(readStoredRequestAccess);
   const [sessionToken, setSessionToken] = useState<Token | null>(
     activeToken ?? null,
+  );
+  const [sessionRequest, setSessionRequest] = useState<ServiceRequest | null>(
+    activeRequest ?? null,
   );
 
   useEffect(() => {
     const unsubscribe = subscribeQueueChanges(() => {
       setStoredAccess(readStoredTicketAccess());
+      setStoredRequest(readStoredRequestAccess());
     });
     return unsubscribe;
   }, []);
+
+  useEffect(() => {
+    if (activeRequest !== undefined) return;
+    const storedReq = readStoredRequestAccess();
+    if (!storedReq) return;
+    let active = true;
+
+    getServiceRequest(storedReq.requestId, storedReq.accessSecret)
+      .then((detail) => {
+        if (active) setSessionRequest(detail.request);
+      })
+      .catch(() => {
+        if (active) setSessionRequest(null);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [activeRequest, currentCenterCode]);
 
   useEffect(() => {
     if (activeToken !== undefined) return;
@@ -57,6 +87,12 @@ export default function CitizenNavbar({
     };
   }, [activeToken, currentCenterCode]);
 
+  const effectiveRequest =
+    activeRequest !== undefined
+      ? activeRequest
+      : storedRequest
+        ? sessionRequest
+        : null;
   const effectiveToken =
     activeToken !== undefined ? activeToken : storedAccess ? sessionToken : null;
   const displayTokenCode = effectiveToken?.tokenCode ?? storedAccess?.tokenCode;
@@ -66,6 +102,11 @@ export default function CitizenNavbar({
     displayStatus === "CALLED" ||
     displayStatus === "RECALLED" ||
     displayStatus === "IN_SERVICE";
+  const requestBadgeCode =
+    effectiveRequest?.pickupTokenCode ??
+    effectiveRequest?.biometricTokenCode ??
+    effectiveRequest?.requestCode ??
+    storedRequest?.requestCode;
 
   const homePath = currentCenterCode
     ? `/c/${encodeURIComponent(currentCenterCode)}`
@@ -112,29 +153,57 @@ export default function CitizenNavbar({
             </Link>
           )}
 
-          {displayTokenId && displayTokenCode && (
+          {storedRequest && requestBadgeCode ? (
             <Link
-              to={`/ticket/${encodeURIComponent(displayTokenId)}`}
+              to={`/request/${encodeURIComponent(storedRequest.requestId)}`}
               className={`inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] ${
-                isCalled
+                isCalled || effectiveRequest?.status === "READY_FOR_PICKUP"
                   ? "border-emerald-200 bg-emerald-50 text-emerald-900 hover:bg-emerald-100"
                   : "border-pink-200 bg-pink-50 text-[#9D174D] hover:border-pink-300 hover:bg-pink-100"
               }`}
             >
               <span
                 className={`size-2 shrink-0 rounded-full ${
-                  isCalled ? "civic-live-dot bg-[#10B981]" : "bg-[#DB2777]"
+                  isCalled || effectiveRequest?.status === "READY_FOR_PICKUP"
+                    ? "civic-live-dot bg-[#10B981]"
+                    : "bg-[#DB2777]"
                 }`}
                 aria-hidden="true"
               />
               <Ticket size={14} aria-hidden="true" />
-              <span className="tabular-nums">{displayTokenCode}</span>
-              {displayStatus && (
+              <span className="tabular-nums">{requestBadgeCode}</span>
+              {effectiveRequest && (
                 <span className="hidden text-gray-700 md:inline">
-                  · {t(`nav.sessionStatus.${displayStatus}`)}
+                  · {REQUEST_STATUS_META[effectiveRequest.status].shortLabel}
                 </span>
               )}
             </Link>
+          ) : (
+            displayTokenId &&
+            displayTokenCode && (
+              <Link
+                to={`/ticket/${encodeURIComponent(displayTokenId)}`}
+                className={`inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] ${
+                  isCalled
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-900 hover:bg-emerald-100"
+                    : "border-pink-200 bg-pink-50 text-[#9D174D] hover:border-pink-300 hover:bg-pink-100"
+                }`}
+              >
+                <span
+                  className={`size-2 shrink-0 rounded-full ${
+                    isCalled ? "civic-live-dot bg-[#10B981]" : "bg-[#DB2777]"
+                  }`}
+                  aria-hidden="true"
+                />
+                <Ticket size={14} aria-hidden="true" />
+                <span className="tabular-nums">{displayTokenCode}</span>
+                {displayStatus && (
+                  <span className="hidden text-gray-700 md:inline">
+                    · {t(`nav.sessionStatus.${displayStatus}`)}
+                  </span>
+                )}
+              </Link>
+            )
           )}
 
           <div className="relative">

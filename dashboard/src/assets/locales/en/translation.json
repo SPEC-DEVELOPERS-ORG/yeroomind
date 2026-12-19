@@ -198,6 +198,7 @@
     "services": "Services",
     "tabs": {
       "overview": "Live queue",
+      "requests": "Service requests",
       "services": "Services",
       "activity": "Activity"
     },
@@ -295,11 +296,20 @@
       "SERVICE_PAUSED": "Service paused",
       "SERVICE_CLOSED": "Service closed",
       "SERVICE_UPDATED": "Service updated",
-      "CONFIG_UPDATED": "Automation updated"
+      "CONFIG_UPDATED": "Automation updated",
+      "REQUEST_SUBMITTED": "Service request submitted",
+      "REQUEST_APPROVED": "Request approved (Ticket 1 issued)",
+      "REQUEST_REJECTED": "Request rejected",
+      "REQUEST_PREPARING": "ID card preparation started",
+      "REQUEST_READY_FOR_PICKUP": "ID ready for pickup (Ticket 2 issued)",
+      "REQUEST_COMPLETED": "ID service completed",
+      "NOTIFICATION_READY": "Ready notification sent",
+      "NOTIFICATION_COME_ON": "Come-on notification sent"
     },
     "actor": {
       "AUTOMATION": "Automation",
       "SUPERVISOR": "Supervisor",
+      "STAFF": "Staff",
       "CITIZEN": "Citizen"
     },
     "confirm": {

@@ -18,6 +18,8 @@ export type ApiErrorCode =
   | "BOOTH_IN_USE"
   | "BOOTH_NOT_ACTIVE"
   | "BOOTH_NOT_FOUND"
+  | "REQUEST_NOT_FOUND"
+  | "REJECTION_REASON_REQUIRED"
   | "RECALL_LIMIT"
   | "RATE_LIMITED";
 

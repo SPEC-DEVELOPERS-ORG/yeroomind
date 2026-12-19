@@ -11,13 +11,16 @@ import {
   Ticket,
   UsersRound,
 } from "lucide-react";
-import { getCenter } from "../api/citizenApi";
+import { getCenter, getServiceRequest } from "../api/citizenApi";
 import { subscribeQueueChanges } from "../api/queueEngine";
-import type { Center, Service } from "../types";
+import type { Center, Service, ServiceRequest } from "../types";
 import { resolveServiceCardName } from "../utils/validation";
-import { readStoredTicketAccess } from "../utils/ticketStorage";
+import {
+  readStoredRequestAccess,
+  readStoredTicketAccess,
+} from "../utils/ticketStorage";
 import { extractErrorMessage } from "../utils/errorMessage";
-import { SECTION_HOVER } from "../utils/styles";
+import { REQUEST_STATUS_META, SECTION_HOVER } from "../utils/styles";
 import CitizenLayout from "../layouts/CitizenLayout";
 import ServiceSelectionCard from "../components/citizen/ServiceSelectionCard";
 
@@ -27,9 +30,13 @@ export default function CenterPage() {
   const { t } = useTranslation();
   const [center, setCenter] = useState<Center | null>(null);
   const [services, setServices] = useState<Service[]>([]);
+  const [activeRequest, setActiveRequest] = useState<ServiceRequest | null>(
+    null,
+  );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const storedTicket = readStoredTicketAccess();
+  const storedRequest = readStoredRequestAccess();
 
   useEffect(() => {
     let active = true;
@@ -39,9 +46,23 @@ export default function CenterPage() {
       setError(null);
       try {
         const result = await getCenter(centerCode);
+        const reqAccess = readStoredRequestAccess();
+        let loadedRequest: ServiceRequest | null = null;
+        if (reqAccess) {
+          try {
+            const detail = await getServiceRequest(
+              reqAccess.requestId,
+              reqAccess.accessSecret,
+            );
+            loadedRequest = detail.request;
+          } catch {
+            loadedRequest = null;
+          }
+        }
         if (active) {
           setCenter(result.center);
           setServices(result.services);
+          setActiveRequest(loadedRequest);
         }
       } catch (loadError) {
         if (active) {
@@ -132,8 +153,47 @@ export default function CenterPage() {
         </motion.section>
       )}
 
+      {/* Active citizen request quick-resume bar */}
+      {storedRequest && (
+        <motion.section
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          aria-label="Active service request"
+          className={`flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-pink-200 bg-white px-5 py-4 shadow-xs ${SECTION_HOVER}`}
+        >
+          <div className="flex items-center gap-3">
+            <span className="grid size-10 place-items-center rounded-xl bg-[#BE185D] text-white">
+              <ShieldCheck size={18} aria-hidden="true" />
+            </span>
+            <div>
+              <p className="text-sm font-bold text-[#111827]">
+                Service Request {storedRequest.requestCode}
+                {activeRequest
+                  ? ` · ${REQUEST_STATUS_META[activeRequest.status].shortLabel}`
+                  : ""}
+              </p>
+              <p className="text-xs text-gray-600">
+                {activeRequest?.pickupTokenCode
+                  ? `Pickup Ticket 2: ${activeRequest.pickupTokenCode}`
+                  : activeRequest?.biometricTokenCode
+                    ? `Biometric Ticket 1: ${activeRequest.biometricTokenCode}`
+                    : "Track approval status, dual-visit tickets, and notifications."}
+              </p>
+            </div>
+          </div>
+          <Link
+            to={`/request/${encodeURIComponent(storedRequest.requestId)}`}
+            className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#BE185D] px-4 py-2 text-xs font-bold text-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[#9D174D] active:scale-[0.98]"
+          >
+            Track Request
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </motion.section>
+      )}
+
       {/* Active citizen ticket quick-resume bar */}
-      {storedTicket && (
+      {!storedRequest && storedTicket && (
         <motion.section
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}

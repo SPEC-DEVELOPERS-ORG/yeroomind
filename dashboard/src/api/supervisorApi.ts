@@ -2,8 +2,13 @@ import type {
   Booth,
   BoothStatus,
   CenterAnnouncement,
+  CitizenNotificationStage,
   QueueAutomationConfig,
   Service,
+  ServiceRequest,
+  ServiceRequestDecisionPayload,
+  ServiceRequestDetail,
+  ServiceRequestProgressPayload,
   ServiceUpdate,
   SupervisorData,
   SupervisorTokenAction,
@@ -11,8 +16,12 @@ import type {
 } from "../types";
 import { clearStaffSession } from "../utils/authStore";
 import {
+  mockAdvanceServiceRequest,
   mockCallNext,
   mockGetSupervisorData,
+  mockListServiceRequests,
+  mockReviewServiceRequest,
+  mockSendRequestNotification,
   mockSetBoothStatus as mockSetSupervisorBoothStatus,
   mockSetServiceStatus,
   mockTokenAction,
@@ -20,17 +29,19 @@ import {
   mockUpdateAutomationConfig,
   mockUpdateService,
 } from "./mockSupervisorApi";
-import { apiRequest } from "../api/httpClient";
+import { apiRequest } from "./httpClient";
 import {
   isBooth,
   isCenterAnnouncement,
   isQueueAutomationConfig,
   isService,
+  isServiceRequestDetail,
+  isServiceRequestList,
   isSupervisorData,
   isToken,
   isTokenOrNull,
-} from "../api/apiSchemas";
-import { resetQueueEngine } from "../api/queueEngine";
+} from "./apiSchemas";
+import { resetQueueEngine } from "./queueEngine";
 
 const MOCK_API = import.meta.env.VITE_MOCK_API === "true";
 
@@ -158,6 +169,74 @@ export function updateAutomationConfig(
           body: JSON.stringify(patch),
         },
         isQueueAutomationConfig,
+        handleStaffUnauthorized,
+      );
+}
+
+export function listServiceRequests(
+  centerCode?: string,
+): Promise<ServiceRequest[]> {
+  const query = centerCode
+    ? `?centerCode=${encodeURIComponent(centerCode)}`
+    : "";
+  return MOCK_API
+    ? mockListServiceRequests(centerCode)
+    : apiRequest<ServiceRequest[]>(
+        `/requests${query}`,
+        {},
+        isServiceRequestList,
+        handleStaffUnauthorized,
+      );
+}
+
+export function reviewServiceRequest(
+  requestId: string,
+  payload: ServiceRequestDecisionPayload,
+): Promise<ServiceRequestDetail> {
+  return MOCK_API
+    ? mockReviewServiceRequest(requestId, payload)
+    : apiRequest<ServiceRequestDetail>(
+        `/requests/${encodeURIComponent(requestId)}/review`,
+        {
+          method: "POST",
+          body: JSON.stringify(payload),
+        },
+        isServiceRequestDetail,
+        handleStaffUnauthorized,
+      );
+}
+
+export function advanceServiceRequest(
+  requestId: string,
+  payload: ServiceRequestProgressPayload,
+): Promise<ServiceRequestDetail> {
+  return MOCK_API
+    ? mockAdvanceServiceRequest(requestId, payload)
+    : apiRequest<ServiceRequestDetail>(
+        `/requests/${encodeURIComponent(requestId)}/progress`,
+        {
+          method: "POST",
+          body: JSON.stringify(payload),
+        },
+        isServiceRequestDetail,
+        handleStaffUnauthorized,
+      );
+}
+
+export function sendRequestNotification(
+  requestId: string,
+  stage: CitizenNotificationStage,
+  actorName?: string,
+): Promise<ServiceRequestDetail> {
+  return MOCK_API
+    ? mockSendRequestNotification(requestId, stage, actorName)
+    : apiRequest<ServiceRequestDetail>(
+        `/requests/${encodeURIComponent(requestId)}/notify`,
+        {
+          method: "POST",
+          body: JSON.stringify({ stage, actorName }),
+        },
+        isServiceRequestDetail,
         handleStaffUnauthorized,
       );
 }

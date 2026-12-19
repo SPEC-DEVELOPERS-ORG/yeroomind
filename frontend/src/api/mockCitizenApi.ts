@@ -4,18 +4,26 @@ import type {
   JoinResponse,
   PublicQueueData,
   Service,
+  ServiceRequest,
+  ServiceRequestDetail,
+  SubmitServiceRequestPayload,
+  SubmitServiceRequestResponse,
   Token,
 } from "../types";
 import {
   engineCancelByCitizen,
   engineGetCenter,
   engineGetCenters,
+  engineGetServiceRequest,
   engineGetToken,
   engineJoin,
+  engineListServiceRequests,
   enginePublicQueue,
   engineRescheduleByCitizen,
-} from "../api/queueEngine";
+  engineSubmitServiceRequest,
+} from "./queueEngine";
 import {
+  clearStoredRequestAccess,
   clearStoredTicketAccess,
   readStoredTicketAccess,
 } from "../utils/ticketStorage";
@@ -75,6 +83,30 @@ export async function mockRescheduleToken(
   return engineRescheduleByCitizen(tokenId, accessSecret);
 }
 
+export async function mockSubmitServiceRequest(
+  serviceId: string,
+  payload: SubmitServiceRequestPayload,
+): Promise<SubmitServiceRequestResponse> {
+  await wait();
+  return engineSubmitServiceRequest(serviceId, payload);
+}
+
+export async function mockGetServiceRequest(
+  requestId: string,
+  accessSecret?: string,
+): Promise<ServiceRequestDetail> {
+  await wait(120);
+  return engineGetServiceRequest(requestId, accessSecret);
+}
+
+export async function mockGetCenterServiceRequests(
+  centerCode: string,
+): Promise<ServiceRequest[]> {
+  await wait(120);
+  return engineListServiceRequests(centerCode);
+}
+
 export function resetMockCitizenData(): void {
   clearStoredTicketAccess();
+  clearStoredRequestAccess();
 }

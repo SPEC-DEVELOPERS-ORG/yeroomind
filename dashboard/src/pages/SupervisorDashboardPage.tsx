@@ -18,10 +18,14 @@ import { extractErrorMessage } from "../utils/errorMessage";
 import { SECTION_HOVER } from "../utils/styles";
 import { logoutStaff } from "../api/authApi";
 import {
+  advanceServiceRequest,
   applySupervisorTokenAction,
   callNextForService,
   getSupervisorData,
   isMockApiEnabled,
+  listServiceRequests,
+  reviewServiceRequest,
+  sendRequestNotification,
   setSupervisorBoothStatus,
   setSupervisorServiceStatus,
   updateAutomationConfig,
@@ -32,8 +36,11 @@ import { useQueueSync } from "../hooks/useQueueSync";
 import type {
   Booth,
   BoothStatus,
+  CitizenNotificationStage,
   QueueAutomationConfig,
   Service,
+  ServiceRequest,
+  ServiceRequestProgressAction,
   ServiceStatus,
   SupervisorData,
   SupervisorTokenAction,
@@ -48,6 +55,7 @@ import BoothManagementCard from "../components/supervisor/BoothManagementCard";
 import ExceptionsCard from "../components/supervisor/ExceptionsCard";
 import QrPosterCard from "../components/supervisor/QrPosterCard";
 import QueueControlCard from "../components/supervisor/QueueControlCard";
+import RequestsReviewCard from "../components/supervisor/RequestsReviewCard";
 import ServiceConfigCard, {
   type ServiceDraft,
 } from "../components/supervisor/ServiceConfigCard";
@@ -60,6 +68,7 @@ export default function SupervisorDashboardPage() {
   const supervisorName = session?.name || t("auth.supervisor");
 
   const [data, setData] = useState<SupervisorData | null>(null);
+  const [requests, setRequests] = useState<ServiceRequest[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -80,7 +89,10 @@ export default function SupervisorDashboardPage() {
       if (!quiet) setLoading(true);
       try {
         const result = await getSupervisorData();
+        const requestList =
+          result.requests ?? (await listServiceRequests(result.center.code));
         setData(result);
+        setRequests(requestList);
         if (!configDirty) {
           setConfigDraft(result.config);
         }
@@ -297,6 +309,70 @@ export default function SupervisorDashboardPage() {
     (booth) => booth.status === "ACTIVE",
   ).length;
 
+  function handleApproveRequest(requestId: string) {
+    void run(
+      `req-approve-${requestId}`,
+      () =>
+        reviewServiceRequest(requestId, {
+          decision: "APPROVE",
+          actorName: supervisorName,
+          actorRole: session?.role ?? "SUPERVISOR",
+        }),
+      "Request approved and Biometric Ticket 1 issued.",
+    );
+  }
+
+  function handleRejectRequest(requestId: string, reason: string) {
+    void run(
+      `req-reject-${requestId}`,
+      () =>
+        reviewServiceRequest(requestId, {
+          decision: "REJECT",
+          reason,
+          actorName: supervisorName,
+          actorRole: session?.role ?? "SUPERVISOR",
+        }),
+      "Request rejected with recorded reason.",
+    );
+  }
+
+  function handleAdvanceRequest(
+    requestId: string,
+    action: ServiceRequestProgressAction,
+  ) {
+    const messages: Record<ServiceRequestProgressAction, string> = {
+      MARK_PREPARING:
+        "Biometric visit recorded; National ID status set to Preparing.",
+      MARK_READY_FOR_PICKUP:
+        "National ID marked Ready for Pickup and Ticket 2 issued.",
+      MARK_COMPLETED:
+        "National ID delivered and Preparing record cleared.",
+    };
+    void run(
+      `req-advance-${requestId}-${action}`,
+      () =>
+        advanceServiceRequest(requestId, {
+          action,
+          actorName: supervisorName,
+          actorRole: session?.role ?? "SUPERVISOR",
+        }),
+      messages[action],
+    );
+  }
+
+  function handleNotifyRequest(
+    requestId: string,
+    stage: CitizenNotificationStage,
+  ) {
+    void run(
+      `req-notify-${requestId}-${stage}`,
+      () => sendRequestNotification(requestId, stage, supervisorName),
+      stage === "READY"
+        ? "Stage 1 Ready notification sent to citizen."
+        : "Stage 2 Come On call notification sent to citizen.",
+    );
+  }
+
   return (
     <DashboardLayout
       center={data.center}
@@ -305,6 +381,9 @@ export default function SupervisorDashboardPage() {
       onSignOut={() => void signOut()}
       posterUrl={posterUrl}
       displayUrl={displayUrl}
+      pendingRequestCount={
+        requests.filter((item) => item.status === "PENDING").length
+      }
     >
       {(error || notice) && (
         <div className="mb-5 space-y-2">
@@ -460,6 +539,18 @@ export default function SupervisorDashboardPage() {
             </aside>
           </div>
         </div>
+      )}
+
+      {tab === "requests" && (
+        <RequestsReviewCard
+          requests={requests}
+          pendingKey={pending}
+          formatTime={formatTime}
+          onApprove={handleApproveRequest}
+          onReject={handleRejectRequest}
+          onAdvance={handleAdvanceRequest}
+          onNotify={handleNotifyRequest}
+        />
       )}
 
       {tab === "services" && (

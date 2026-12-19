@@ -198,6 +198,7 @@
     "services": "Tajaajiloota",
     "tabs": {
       "overview": "Tarree yeroo",
+      "requests": "Gaaffilee tajaajilaa",
       "services": "Tajaajiloota",
       "activity": "Sochii"
     },
@@ -295,11 +296,20 @@
       "SERVICE_PAUSED": "Tajaajilli dhaabbate",
       "SERVICE_CLOSED": "Tajaajilli cufame",
       "SERVICE_UPDATED": "Tajaajilli haaromfame",
-      "CONFIG_UPDATED": "Bulchiinsi haaromfame"
+      "CONFIG_UPDATED": "Bulchiinsi haaromfame",
+      "REQUEST_SUBMITTED": "Gaaffiin tajaajilaa ergameera",
+      "REQUEST_APPROVED": "Gaaffiin mirkanaa'eera (Tikeetii 1 kenname)",
+      "REQUEST_REJECTED": "Gaaffiin kufaa ta'eera",
+      "REQUEST_PREPARING": "Qophiin waraqaa eenyummaa eegaleera",
+      "REQUEST_READY_FOR_PICKUP": "Fudhachuuf qophaa'eera (Tikeetii 2 kenname)",
+      "REQUEST_COMPLETED": "Tajaajilli waraqaa eenyummaa xumurameera",
+      "NOTIFICATION_READY": "Beeksisni qophii ergameera",
+      "NOTIFICATION_COME_ON": "Beeksisni dhuftii ergameera"
     },
     "actor": {
       "AUTOMATION": "Ofumaa",
       "SUPERVISOR": "To'annaa",
+      "STAFF": "Hojjetaa",
       "CITIZEN": "Lammii"
     },
     "confirm": {

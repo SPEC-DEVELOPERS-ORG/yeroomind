@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, Ticket } from "lucide-react";
 import {
@@ -187,6 +187,20 @@ export default function TrackerPage() {
           {t("tracker.backToCenter")}
         </button>
       </div>
+
+      {ticket.requestId && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-pink-200 bg-pink-50 px-4 py-3 text-sm text-[#9D174D]">
+          <p className="font-semibold">
+            This ticket is linked to a Dual-Visit Service Request.
+          </p>
+          <Link
+            to={`/request/${encodeURIComponent(ticket.requestId)}`}
+            className="rounded-lg bg-[#BE185D] px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-[#9D174D]"
+          >
+            View Full Service Request
+          </Link>
+        </div>
+      )}
 
       {/* Real-Time Notification & Alert Banner */}
       <QueueAlertBanner

@@ -5,7 +5,15 @@ export interface StoredTicketAccess {
   centerCode?: string;
 }
 
+export interface StoredRequestAccess {
+  requestId: string;
+  requestCode: string;
+  accessSecret: string;
+  centerCode?: string;
+}
+
 const TICKET_ACCESS_KEY = "yeroomind-ticket";
+const REQUEST_ACCESS_KEY = "yeroomind-request";
 const CHECKLIST_PREFIX = "yeroomind-checklist:";
 
 function isStoredTicketAccess(value: unknown): value is StoredTicketAccess {
@@ -79,6 +87,45 @@ export function clearStoredTicketAccess(): void {
 
   try {
     localStorage.removeItem(TICKET_ACCESS_KEY);
+  } catch {
+    // Storage may be disabled by the browser or privacy settings.
+  }
+}
+
+function isStoredRequestAccess(value: unknown): value is StoredRequestAccess {
+  if (!value || typeof value !== "object") return false;
+  const req = value as Partial<StoredRequestAccess>;
+  return (
+    typeof req.requestId === "string" &&
+    req.requestId.length > 0 &&
+    typeof req.requestCode === "string" &&
+    req.requestCode.length > 0 &&
+    typeof req.accessSecret === "string" &&
+    req.accessSecret.length > 0 &&
+    (req.centerCode === undefined || typeof req.centerCode === "string")
+  );
+}
+
+export function readStoredRequestAccess(): StoredRequestAccess | null {
+  try {
+    const raw = sessionStorage.getItem(REQUEST_ACCESS_KEY);
+    if (!raw) return null;
+    const parsed: unknown = JSON.parse(raw);
+    if (isStoredRequestAccess(parsed)) return parsed;
+    sessionStorage.removeItem(REQUEST_ACCESS_KEY);
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveStoredRequestAccess(request: StoredRequestAccess): void {
+  sessionStorage.setItem(REQUEST_ACCESS_KEY, JSON.stringify(request));
+}
+
+export function clearStoredRequestAccess(): void {
+  try {
+    sessionStorage.removeItem(REQUEST_ACCESS_KEY);
   } catch {
     // Storage may be disabled by the browser or privacy settings.
   }

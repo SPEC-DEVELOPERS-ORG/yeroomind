@@ -14,6 +14,15 @@ export interface Service {
   ewtMinutes?: number | "unavailable";
 }
 
+export interface CreateServiceRequest {
+  name: string;
+  prefix: string;
+  dailyCap: number;
+  defaultDurationMins: number;
+  requiredDocs: string[];
+  status?: ServiceStatus;
+}
+
 export type ServiceUpdate = Partial<
   Pick<
     Service,

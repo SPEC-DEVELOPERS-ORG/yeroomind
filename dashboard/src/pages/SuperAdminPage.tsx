@@ -90,8 +90,37 @@ export default function SuperAdminPage() {
   }, []);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    let cancelled = false;
+
+    async function fetchInitialOverview() {
+      try {
+        const data = await getPlatformOverview();
+        if (cancelled) return;
+        setOverview(data);
+        setTargetOfficeId((current) => {
+          if (current && data.offices.some((o) => o.id === current)) {
+            return current;
+          }
+          return data.offices[0]?.id ?? "";
+        });
+        setError(null);
+      } catch (loadError) {
+        if (cancelled) return;
+        setError(
+          extractErrorMessage(loadError, "Unable to load platform data."),
+        );
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    }
+
+    void fetchInitialOverview();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   async function handleSignOut() {
     await logoutStaff();
