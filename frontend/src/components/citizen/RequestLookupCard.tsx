@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { ArrowRight, FileSearch, Loader2 } from "lucide-react";
 import { isMockApiEnabled, lookupServiceRequest } from "../../api/citizenApi";
 import { extractErrorMessage } from "../../utils/errorMessage";
@@ -11,6 +12,7 @@ import TextInput from "../common/TextInput";
 
 export default function RequestLookupCard() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const storedRequest = readStoredRequestAccess();
   const [requestCode, setRequestCode] = useState("");
   const [phoneLast4, setPhoneLast4] = useState("");
@@ -23,11 +25,11 @@ export default function RequestLookupCard() {
     const digits = phoneLast4.replace(/\D/g, "");
 
     if (!cleanedCode) {
-      setError("Enter your request code (for example REQ-001).");
+      setError(t("lookup.errorCode"));
       return;
     }
     if (digits.length !== 4) {
-      setError("Enter the last 4 digits of the phone number used on the request.");
+      setError(t("lookup.errorPhone"));
       return;
     }
 
@@ -44,10 +46,7 @@ export default function RequestLookupCard() {
       navigate(`/request/${encodeURIComponent(result.requestId)}`);
     } catch (lookupError) {
       setError(
-        extractErrorMessage(
-          lookupError,
-          "No service request matched that code and phone number.",
-        ),
+        extractErrorMessage(lookupError, t("lookup.errorNotFound")),
       );
     } finally {
       setSubmitting(false);
@@ -69,11 +68,10 @@ export default function RequestLookupCard() {
               id="request-lookup-heading"
               className="text-lg font-bold text-[#111827]"
             >
-              Track an existing service request
+              {t("lookup.title")}
             </h2>
             <p className="mt-1 text-sm text-gray-600">
-              Check your review status, preparing stage, or pickup ticket using
-              your request code and the last 4 digits of your phone number.
+              {t("lookup.subtitle")}
             </p>
           </div>
         </div>
@@ -86,7 +84,7 @@ export default function RequestLookupCard() {
             }
             className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-pink-200 bg-pink-50 px-3.5 text-xs font-semibold text-[#9D174D] transition-colors hover:bg-pink-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D]"
           >
-            Resume {storedRequest.requestCode}
+            {t("lookup.resume", { code: storedRequest.requestCode })}
             <ArrowRight size={14} aria-hidden="true" />
           </button>
         )}
@@ -97,29 +95,29 @@ export default function RequestLookupCard() {
         noValidate
         className="mt-5 grid gap-3 sm:grid-cols-[1fr_11rem_auto] sm:items-end"
       >
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor="lookup-request-code"
             className="mb-1.5 block text-xs font-semibold text-gray-700"
           >
-            Request code
+            {t("lookup.codeLabel")}
           </label>
           <TextInput
             id="lookup-request-code"
             value={requestCode}
             onChange={(event) => setRequestCode(event.target.value)}
-            placeholder="e.g. REQ-001"
+            placeholder={t("lookup.codePlaceholder")}
             autoComplete="off"
             className="font-mono uppercase"
           />
         </div>
 
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor="lookup-phone-last4"
             className="mb-1.5 block text-xs font-semibold text-gray-700"
           >
-            Last 4 phone digits
+            {t("lookup.phoneLabel")}
           </label>
           <TextInput
             id="lookup-phone-last4"
@@ -138,16 +136,16 @@ export default function RequestLookupCard() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#BE185D] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#9D174D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#BE185D] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#9D174D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         >
           {submitting ? (
             <>
               <Loader2 size={16} className="animate-spin" aria-hidden="true" />
-              Checking...
+              {t("lookup.checking")}
             </>
           ) : (
             <>
-              Track Request
+              {t("lookup.submit")}
               <ArrowRight size={16} aria-hidden="true" />
             </>
           )}
@@ -165,15 +163,7 @@ export default function RequestLookupCard() {
 
       {isMockApiEnabled && (
         <p className="mt-3 text-xs text-gray-500">
-          Demo requests:{" "}
-          <span className="font-mono font-semibold text-gray-700">
-            REQ-001 / 3344
-          </span>{" "}
-          (Pending) or{" "}
-          <span className="font-mono font-semibold text-gray-700">
-            REQ-002 / 5566
-          </span>{" "}
-          (Preparing).
+          {t("lookup.demoHint")}
         </p>
       )}
     </section>

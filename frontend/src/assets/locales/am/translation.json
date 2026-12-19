@@ -85,11 +85,13 @@
     "newEnrollment": "አዲስ የባዮሜትሪክ ምዝገባ",
     "demographicUpdate": "የግል መረጃ ማሻሻያ ወይም እርማት",
     "reissue": "ካርድ እንደገና መሰጠት ወይም የጠፋ ካርድ መታደስ",
-    "priority": "የቅድሚያ ወይም የእገዛ አገልግሎት"
+    "priority": "የቅድሚያ ወይም የእገዛ አገልግሎት",
+    "pickup": "የታተመ መታወቂያ ካርድ መውሰጃ"
   },
   "document": {
     "existingId": "ነባር መታወቂያ (የቀበሌ ወይም ብሔራዊ መታወቂያ)",
     "kebeleId": "የቀበሌ መታወቂያ",
+    "claimSlip": "የመውሰጃ ደረሰኝ",
     "birthCertificate": "የልደት የምስክር ወረቀት",
     "residencyProof": "የመኖሪያ ማረጋገጫ",
     "passportPhoto": "የፓስፖርት ፎቶ",
@@ -387,7 +389,36 @@
     "pausedBody": "ተቆጣጣሪው አገልግሎቱን ሲከፍት ጥሪዎች ይቀጥላሉ።",
     "closedTitle": "አገልግሎቱ ተዘግቷል",
     "closedBody": "ይህ አገልግሎት አሁን አመልካቾችን አይቀበልም።",
-    "reconnecting": "እንደገና በመገናኘት ላይ — የመጨረሻው ወረፋ ይታያል"
+    "reconnecting": "እንደገና በመገናኘት ላይ — የመጨረሻው ወረፋ ይታያል",
+    "filtersLabel": "የአገልግሎት መስጫዎችን አጣራ",
+    "filterAll": "ሁሉም መስጫዎች",
+    "filterActive": "ንቁ ወረፋዎች",
+    "filterOpen": "ክፍት",
+    "filterPaused": "የቆሙ",
+    "headlineLead": "ቀጥታ ወረፋና",
+    "headlineAccent": "የመስጫዎች ሁኔታ።",
+    "servingNow": "አሁን በአገልግሎት",
+    "openServices": "ክፍት አገልግሎቶች",
+    "activeCount": "{{count}} ንቁ",
+    "standby": "በተጠባባቂ",
+    "countersTitle": "የአገልግሎት መስጫዎች ({{count}})",
+    "telemetry": "የቀጥታ ወረፋ መረጃ",
+    "emptyFilter": "ከዚህ ማጣሪያ ጋር የሚመሳሰል መስጫ የለም",
+    "showAll": "ሁሉንም መስጫዎች አሳይ"
+  },
+  "lookup": {
+    "title": "ነባር የአገልግሎት ጥያቄ ይከታተሉ",
+    "subtitle": "የጥያቄ ኮድዎን እና የስልክ ቁጥርዎን የመጨረሻ 4 አሃዞች በመጠቀም የግምገማ ሁኔታዎን፣ የዝግጅት ደረጃዎን ወይም የመውሰጃ ትኬትዎን ይመልከቱ።",
+    "resume": "{{code}} ቀጥል",
+    "codeLabel": "የጥያቄ ኮድ",
+    "codePlaceholder": "ለምሳሌ REQ-001",
+    "phoneLabel": "የስልክ መጨረሻ 4 አሃዞች",
+    "submit": "ጥያቄውን ፈልግ",
+    "checking": "በመፈለግ ላይ...",
+    "errorCode": "የጥያቄ ኮድዎን ያስገቡ (ለምሳሌ REQ-001)።",
+    "errorPhone": "በጥያቄው ላይ የተጠቀሙበትን የስልክ ቁጥር የመጨረሻ 4 አሃዞች ያስገቡ።",
+    "errorNotFound": "በዚህ ኮድ እና የስልክ ቁጥር የተመዘገበ ጥያቄ አልተገኘም።",
+    "demoHint": "የሙከራ ጥያቄዎች: REQ-001 / 3344 (በመጠበቅ ላይ) ወይም REQ-002 / 5566 (በዝግጅት ላይ)።"
   },
   "notFound": {
     "title": "ገጹ አልተገኘም",

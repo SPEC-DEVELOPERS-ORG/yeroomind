@@ -241,15 +241,15 @@ export default function PublicDisplayPage() {
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
             <nav
-              aria-label="Filter service counters"
+              aria-label={t("display.filtersLabel")}
               className="inline-flex flex-wrap items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1 backdrop-blur-md"
             >
               {(
                 [
-                  { id: "ALL", label: "All Counters" },
-                  { id: "ACTIVE", label: "Active Queues" },
-                  { id: "OPEN", label: "Open" },
-                  { id: "PAUSED", label: "Paused" },
+                  { id: "ALL", label: t("display.filterAll") },
+                  { id: "ACTIVE", label: t("display.filterActive") },
+                  { id: "OPEN", label: t("display.filterOpen") },
+                  { id: "PAUSED", label: t("display.filterPaused") },
                 ] as const
               ).map((option) => {
                 const active = boardFilter === option.id;
@@ -271,34 +271,36 @@ export default function PublicDisplayPage() {
               })}
             </nav>
 
-            <h2 className="mt-3.5 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Live Queue &amp;{" "}
-              <span className="text-blue-200/85">Counter Status.</span>
+            <h2 className="mt-3.5 text-3xl font-semibold tracking-tight text-white sm:text-4xl xl:text-5xl">
+              {t("display.headlineLead")}{" "}
+              <span className="text-blue-200/85">
+                {t("display.headlineAccent")}
+              </span>
             </h2>
           </div>
 
           <dl className="flex flex-wrap items-center gap-6 border-l border-white/10 pl-4 text-xs sm:pl-6">
             <div>
               <dt className="font-semibold uppercase tracking-[0.16em] text-slate-400">
-                Serving Now
+                {t("display.servingNow")}
               </dt>
-              <dd className="mt-1 font-mono text-xl font-bold text-white tabular-nums">
+              <dd className="mt-1 font-mono text-xl font-bold text-white tabular-nums xl:text-2xl">
                 {activeCalls.length}
               </dd>
             </div>
             <div>
               <dt className="font-semibold uppercase tracking-[0.16em] text-slate-400">
-                Waiting
+                {t("display.waiting")}
               </dt>
-              <dd className="mt-1 font-mono text-xl font-bold text-white tabular-nums">
+              <dd className="mt-1 font-mono text-xl font-bold text-white tabular-nums xl:text-2xl">
                 {totalWaiting}
               </dd>
             </div>
             <div>
               <dt className="font-semibold uppercase tracking-[0.16em] text-slate-400">
-                Open Services
+                {t("display.openServices")}
               </dt>
-              <dd className="mt-1 font-mono text-xl font-bold text-white tabular-nums">
+              <dd className="mt-1 font-mono text-xl font-bold text-white tabular-nums xl:text-2xl">
                 {openCount}/{data.boards.length}
               </dd>
             </div>
@@ -335,8 +337,8 @@ export default function PublicDisplayPage() {
                 </h3>
                 <span className="font-mono text-[0.65rem] font-semibold text-slate-400">
                   {activeCalls.length > 0
-                    ? `${activeCalls.length} active`
-                    : "Standby"}
+                    ? t("display.activeCount", { count: activeCalls.length })
+                    : t("display.standby")}
                 </span>
               </div>
 
@@ -358,7 +360,7 @@ export default function PublicDisplayPage() {
                         <p className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-blue-200/80">
                           {call.prefix} · {call.serviceName}
                         </p>
-                        <p className="mt-1 font-mono text-3xl font-bold leading-none tracking-tight tabular-nums text-white sm:text-4xl">
+                        <p className="mt-1 font-mono text-3xl font-bold leading-none tracking-tight tabular-nums text-white sm:text-4xl xl:text-5xl">
                           {call.tokenCode}
                         </p>
                         <p className="mt-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-slate-300">
@@ -441,10 +443,10 @@ export default function PublicDisplayPage() {
             <header className="flex items-center justify-between border-b border-white/[0.08] px-5 py-3.5">
               <h3 className="flex items-center gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-slate-300">
                 <Layers size={14} className="text-blue-300" aria-hidden="true" />
-                Service Counters ({visibleBoards.length})
+                {t("display.countersTitle", { count: visibleBoards.length })}
               </h3>
               <span className="text-[0.65rem] font-medium text-slate-400">
-                Live queue telemetry
+                {t("display.telemetry")}
               </span>
             </header>
 
@@ -452,14 +454,14 @@ export default function PublicDisplayPage() {
               <div className="grid flex-1 place-items-center p-10 text-center">
                 <div>
                   <p className="text-sm font-semibold text-white">
-                    No counters match this filter
+                    {t("display.emptyFilter")}
                   </p>
                   <button
                     type="button"
                     onClick={() => setBoardFilter("ALL")}
                     className="mt-4 rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-950 transition hover:bg-slate-200"
                   >
-                    Show All Counters
+                    {t("display.showAll")}
                   </button>
                 </div>
               </div>

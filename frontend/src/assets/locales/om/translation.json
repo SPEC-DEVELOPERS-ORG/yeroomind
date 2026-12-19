@@ -85,11 +85,13 @@
     "newEnrollment": "Galmee baayometriikii haaraa",
     "demographicUpdate": "Fooyyaʼiinsa ykn sirreeffama odeeffannoo",
     "reissue": "Kaardii haaromsuu ykn bade deebisuu",
-    "priority": "Tajaajila dursaa ykn gargaarsaa"
+    "priority": "Tajaajila dursaa ykn gargaarsaa",
+    "pickup": "Waraqaa eenyummaa maxxanfame fudhachuu"
   },
   "document": {
     "existingId": "Eenyummaa jiru (Kebele ykn ID Biyyoolessaa)",
     "kebeleId": "Eenyummaa Gandaa",
+    "claimSlip": "Nagahee fudhannaa",
     "birthCertificate": "Ragaa dhalootaa",
     "residencyProof": "Ragaa jiraataa",
     "passportPhoto": "Suuraa paaspoortii",
@@ -387,7 +389,36 @@
     "pausedBody": "To'annaan tajaajila kana yeroo bane waamni itti fufa.",
     "closedTitle": "Tajaajilli cufameera",
     "closedBody": "Tajaajilli kun yeroo ammaa nama hin fudhatu.",
-    "reconnecting": "Irra deebi'aa jira — tarree dhumaa argisiisa"
+    "reconnecting": "Irra deebi'aa jira — tarree dhumaa argisiisa",
+    "filtersLabel": "Buufataalee tajaajilaa calali",
+    "filterAll": "Buufataalee Hundaa",
+    "filterActive": "Tarreewwan Hojii Irra Jiran",
+    "filterOpen": "Banaa",
+    "filterPaused": "Dhaabbate",
+    "headlineLead": "Tarree Kallattii fi",
+    "headlineAccent": "Haala Buufataalee.",
+    "servingNow": "Amma Tajaajilamaa",
+    "openServices": "Tajaajiloota Banaa",
+    "activeCount": "{{count}} hojii irra",
+    "standby": "Qophaa'aa",
+    "countersTitle": "Buufataalee Tajaajilaa ({{count}})",
+    "telemetry": "Odeeffannoo tarree kallattii",
+    "emptyFilter": "Buufatni calallii kanaan walsimu hin jiru",
+    "showAll": "Buufataalee Hundaa Agarsiisi"
+  },
+  "lookup": {
+    "title": "Gaaffii tajaajilaa jiru hordofi",
+    "subtitle": "Koodii gaaffii fi lakkoofsa bilbilaa kee 4n dhumaa fayyadamuun haala gamaaggamaa, sadarkaa qophii ykn tikeetii fudhannaa ilaali.",
+    "resume": "{{code}} itti fufi",
+    "codeLabel": "Koodii gaaffii",
+    "codePlaceholder": "fak. REQ-001",
+    "phoneLabel": "Lakkoofsa bilbilaa 4n dhumaa",
+    "submit": "Gaaffii Barbaadi",
+    "checking": "Barbaadaa jira...",
+    "errorCode": "Koodii gaaffii kee galchi (fakkeenyaaf REQ-001).",
+    "errorPhone": "Lakkoofsa bilbilaa gaaffii irratti fayyadamte 4n dhumaa galchi.",
+    "errorNotFound": "Gaaffiin koodii fi lakkoofsa bilbilaa kanaan walsimu hin argamne.",
+    "demoHint": "Gaaffilee agarsiisaa: REQ-001 / 3344 (Eegaa) ykn REQ-002 / 5566 (Qophaa'aa)."
   },
   "notFound": {
     "title": "Fuulli hin argamne",

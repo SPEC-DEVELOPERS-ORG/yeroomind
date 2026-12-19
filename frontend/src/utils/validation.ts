@@ -5,6 +5,7 @@ const DEFAULT_SERVICE_NAMES_BY_PREFIX: Record<string, string> = {
   UPD: "Demographic Update / Correction",
   REP: "Card Re-Issuance / Lost ID",
   PRI: "Priority / Assisted Track",
+  PKP: "Printed ID Card Pickup",
 };
 
 const SERVICE_TRANSLATION_KEYS_BY_PREFIX: Record<string, string> = {
@@ -12,11 +13,13 @@ const SERVICE_TRANSLATION_KEYS_BY_PREFIX: Record<string, string> = {
   UPD: "service.demographicUpdate",
   REP: "service.reissue",
   PRI: "service.priority",
+  PKP: "service.pickup",
 };
 
 const DOCUMENT_TRANSLATION_KEYS: Record<string, string> = {
   "Existing ID": "document.existingId",
   "Kebele ID": "document.kebeleId",
+  "Claim slip": "document.claimSlip",
   "Birth certificate": "document.birthCertificate",
   "Residency proof": "document.residencyProof",
   "Passport photo": "document.passportPhoto",
