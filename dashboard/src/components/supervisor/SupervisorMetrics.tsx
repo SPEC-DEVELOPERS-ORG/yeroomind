@@ -13,15 +13,23 @@ interface SupervisorMetricsProps {
 
 export default function SupervisorMetrics({ metrics }: SupervisorMetricsProps) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
       {metrics.map(({ label, value, icon: Icon }) => (
         <Card
           key={label}
-          className="p-5 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-pink-300 hover:shadow-md"
+          className="flex flex-col justify-between px-4 py-3 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-pink-300 hover:shadow-md"
         >
-          <Icon className="text-[#BE185D]" size={22} aria-hidden="true" />
-          <p className="type-copy mt-4 font-semibold">{label}</p>
-          <p className="type-stat-value mt-1 text-[#111827]">
+          <div className="flex items-center gap-1.5">
+            <Icon
+              className="shrink-0 text-[#BE185D]"
+              size={15}
+              aria-hidden="true"
+            />
+            <p className="truncate text-xs font-semibold text-gray-600" title={label}>
+              {label}
+            </p>
+          </div>
+          <p className="mt-1.5 text-2xl font-black leading-none tabular-nums text-[#111827]">
             {value}
           </p>
         </Card>
