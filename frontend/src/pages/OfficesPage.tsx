@@ -13,6 +13,7 @@ import type { Center } from "../types";
 import { extractErrorMessage } from "../utils/errorMessage";
 import { SECTION_HOVER } from "../utils/styles";
 import CitizenLayout from "../layouts/CitizenLayout";
+import RequestLookupCard from "../components/citizen/RequestLookupCard";
 import TextInput from "../components/common/TextInput";
 
 export default function OfficesPage() {
@@ -181,6 +182,8 @@ export default function OfficesPage() {
           ))}
         </div>
       )}
+
+      <RequestLookupCard />
     </CitizenLayout>
   );
 }

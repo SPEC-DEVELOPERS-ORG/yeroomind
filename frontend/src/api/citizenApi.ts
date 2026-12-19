@@ -19,6 +19,7 @@ import {
   mockGetServiceRequest,
   mockGetToken,
   mockJoinService,
+  mockLookupServiceRequest,
   mockRescheduleToken,
   mockSubmitServiceRequest,
   resetMockCitizenData,
@@ -151,6 +152,25 @@ export function getServiceRequest(
         `/requests/${encodeURIComponent(requestId)}`,
         { headers },
         isServiceRequestDetail,
+      );
+}
+
+export function lookupServiceRequest(
+  requestCode: string,
+  phoneLast4: string,
+): Promise<SubmitServiceRequestResponse> {
+  return MOCK_API
+    ? mockLookupServiceRequest(requestCode, phoneLast4)
+    : apiRequest<SubmitServiceRequestResponse>(
+        "/requests/lookup",
+        {
+          method: "POST",
+          body: JSON.stringify({
+            requestCode: requestCode.trim().toUpperCase(),
+            phoneLast4: phoneLast4.replace(/\D/g, ""),
+          }),
+        },
+        isSubmitServiceRequestResponse,
       );
 }
 

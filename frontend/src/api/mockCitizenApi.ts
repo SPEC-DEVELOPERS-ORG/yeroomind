@@ -18,6 +18,7 @@ import {
   engineGetToken,
   engineJoin,
   engineListServiceRequests,
+  engineLookupServiceRequest,
   enginePublicQueue,
   engineRescheduleByCitizen,
   engineSubmitServiceRequest,
@@ -97,6 +98,14 @@ export async function mockGetServiceRequest(
 ): Promise<ServiceRequestDetail> {
   await wait(120);
   return engineGetServiceRequest(requestId, accessSecret);
+}
+
+export async function mockLookupServiceRequest(
+  requestCode: string,
+  phoneLast4: string,
+): Promise<SubmitServiceRequestResponse> {
+  await wait(150);
+  return engineLookupServiceRequest(requestCode, phoneLast4);
 }
 
 export async function mockGetCenterServiceRequests(
