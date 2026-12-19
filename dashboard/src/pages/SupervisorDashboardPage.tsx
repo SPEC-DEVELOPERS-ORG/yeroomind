@@ -65,6 +65,7 @@ export default function SupervisorDashboardPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const session = getStaffSession();
+  const officeId = session?.officeId ?? null;
   const supervisorName = session?.name || t("auth.supervisor");
 
   const [data, setData] = useState<SupervisorData | null>(null);
@@ -88,7 +89,7 @@ export default function SupervisorDashboardPage() {
     async (quiet = false) => {
       if (!quiet) setLoading(true);
       try {
-        const result = await getSupervisorData();
+        const result = await getSupervisorData(officeId);
         const requestList =
           result.requests ?? (await listServiceRequests(result.center.code));
         setData(result);
@@ -108,7 +109,7 @@ export default function SupervisorDashboardPage() {
         if (!quiet) setLoading(false);
       }
     },
-    [configDirty, t],
+    [configDirty, officeId, t],
   );
 
   useQueueSync(
@@ -129,6 +130,12 @@ export default function SupervisorDashboardPage() {
     for (const service of data?.services ?? []) map.set(service.id, service);
     return map;
   }, [data]);
+
+  const requestCodesById = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const request of requests) map.set(request.id, request.requestCode);
+    return map;
+  }, [requests]);
 
   const language = i18n.resolvedLanguage || "en";
   const formatClock = useMemo(() => timeFormatter(language), [language]);
@@ -420,8 +427,30 @@ export default function SupervisorDashboardPage() {
                 {t("supervisor.liveQueue")}
               </h1>
             </div>
-            <div className="flex flex-wrap gap-2 text-sm font-bold">
-              <span className="rounded-full border border-pink-200 bg-pink-50 px-3 py-1.5 text-[#9D174D]">
+            <div className="flex flex-wrap gap-2 text-xs font-bold sm:text-sm">
+              <button
+                type="button"
+                onClick={() => setTab("requests")}
+                className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-amber-900 transition hover:border-amber-300 hover:bg-amber-100"
+              >
+                Pending: {requests.filter((r) => r.status === "PENDING").length}
+              </button>
+              <button
+                type="button"
+                onClick={() => setTab("requests")}
+                className="rounded-full border border-pink-200 bg-pink-50 px-3 py-1.5 text-[#9D174D] transition hover:border-pink-300 hover:bg-pink-100"
+              >
+                Preparing: {requests.filter((r) => r.status === "PREPARING").length}
+              </button>
+              <button
+                type="button"
+                onClick={() => setTab("requests")}
+                className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-emerald-900 transition hover:border-emerald-300 hover:bg-emerald-100"
+              >
+                Ready for Pickup:{" "}
+                {requests.filter((r) => r.status === "READY_FOR_PICKUP").length}
+              </button>
+              <span className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-[#111827]">
                 {t("supervisor.totalWaiting")}: {totalWaiting}
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-emerald-900">
@@ -478,6 +507,7 @@ export default function SupervisorDashboardPage() {
                   queue={queue}
                   service={servicesById.get(queue.serviceId)}
                   tokensByCode={tokensByCode}
+                  requestCodesById={requestCodesById}
                   pending={pending}
                   onCallNext={(serviceId) =>
                     void run(`call-next-${serviceId}`, () =>

@@ -36,9 +36,11 @@ import {
 const wait = (milliseconds = 250) =>
   new Promise<void>((resolve) => window.setTimeout(resolve, milliseconds));
 
-export async function mockGetSupervisorData(): Promise<SupervisorData> {
+export async function mockGetSupervisorData(
+  officeId?: string | null,
+): Promise<SupervisorData> {
   await wait();
-  return engineSupervisorData();
+  return engineSupervisorData(officeId);
 }
 
 export async function mockGetPublicQueue(
