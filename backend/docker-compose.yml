@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: yeroomind-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: yeroomind
+      POSTGRES_PASSWORD: yeroomind_dev
+      POSTGRES_DB: yeroomind
+      TZ: Africa/Addis_Ababa
+    ports:
+      - "5432:5432"
+    volumes:
+      - yeroomind_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yeroomind -d yeroomind"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  yeroomind_pgdata:
