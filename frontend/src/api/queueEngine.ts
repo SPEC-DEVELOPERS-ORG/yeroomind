@@ -2138,6 +2138,53 @@ export function engineGetServiceRequest(
   }, false);
 }
 
+export function engineLookupServiceRequest(
+  requestCode: string,
+  phoneLast4: string,
+): SubmitServiceRequestResponse {
+  return commit((state) => {
+    const normalizedCode = requestCode.trim().toUpperCase();
+    const digits = phoneLast4.replace(/\D/g, "");
+
+    if (!normalizedCode || digits.length !== 4) {
+      throw {
+        status: 400,
+        code: "INVALID_APPLICANT",
+        message: "Enter your request code (e.g. REQ-001) and last 4 phone digits.",
+      };
+    }
+
+    const request = state.requests.find(
+      (item) =>
+        item.requestCode.toUpperCase() === normalizedCode &&
+        item.phoneLast4 === digits,
+    );
+
+    if (!request) {
+      throw {
+        status: 404,
+        code: "REQUEST_NOT_FOUND",
+        message:
+          "No service request matched that code and last 4 phone digits.",
+      };
+    }
+
+    let accessSecret = state.requestSecrets[request.id];
+    if (!accessSecret) {
+      accessSecret = randomSecret();
+      state.requestSecrets[request.id] = accessSecret;
+    }
+
+    return {
+      requestId: request.id,
+      requestCode: request.requestCode,
+      status: request.status,
+      accessSecret,
+      request: cloneServiceRequest(request),
+    };
+  }, false);
+}
+
 export function engineReviewServiceRequest(
   requestId: string,
   payload: ServiceRequestDecisionPayload,

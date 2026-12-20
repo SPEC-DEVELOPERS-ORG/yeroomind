@@ -50,11 +50,17 @@ function handleStaffUnauthorized(): void {
   window.dispatchEvent(new Event("yeroomind:session-expired"));
 }
 
-export function getSupervisorData(): Promise<SupervisorData> {
+export function getSupervisorData(
+  officeId?: string | null,
+): Promise<SupervisorData> {
+  const query =
+    officeId && officeId.trim()
+      ? `?officeId=${encodeURIComponent(officeId.trim())}`
+      : "";
   return MOCK_API
-    ? mockGetSupervisorData()
+    ? mockGetSupervisorData(officeId)
     : apiRequest<SupervisorData>(
-        "/centers/current/supervisor",
+        `/centers/current/supervisor${query}`,
         {},
         isSupervisorData,
         handleStaffUnauthorized,

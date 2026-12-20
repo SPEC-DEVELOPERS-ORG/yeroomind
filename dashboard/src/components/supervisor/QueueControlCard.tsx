@@ -13,6 +13,7 @@ export interface QueueControlCardProps {
   queue: ServiceQueueSummary;
   service?: Service;
   tokensByCode: Map<string, Token>;
+  requestCodesById?: Map<string, string>;
   pending: string | null;
   onCallNext: (serviceId: string) => void;
   onTokenAction: (token: Token, action: SupervisorTokenAction) => void;
@@ -22,6 +23,7 @@ export default function QueueControlCard({
   queue,
   service,
   tokensByCode,
+  requestCodesById,
   pending,
   onCallNext,
   onTokenAction,
@@ -57,6 +59,41 @@ export default function QueueControlCard({
       >
         {busy ? t("common.loading") : label}
       </button>
+    );
+  }
+
+  function renderRequestBadges(token: Token) {
+    if (!token.requestId && !token.visitPhase) return null;
+    const requestCode = token.requestId
+      ? (requestCodesById?.get(token.requestId) ??
+        token.requestId.toUpperCase())
+      : null;
+    const visitLabel =
+      token.visitPhase === "PICKUP"
+        ? "Visit 2 · Pickup"
+        : token.visitPhase === "BIOMETRIC"
+          ? "Visit 1 · Biometric"
+          : null;
+
+    return (
+      <span className="inline-flex flex-wrap items-center gap-1.5">
+        {requestCode && (
+          <span className="rounded-md bg-[#111827] px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">
+            {requestCode}
+          </span>
+        )}
+        {visitLabel && (
+          <span
+            className={`rounded-md border px-1.5 py-0.5 text-[10px] font-bold ${
+              token.visitPhase === "PICKUP"
+                ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                : "border-pink-200 bg-pink-50 text-[#9D174D]"
+            }`}
+          >
+            {visitLabel}
+          </span>
+        )}
+      </span>
     );
   }
 
@@ -169,7 +206,7 @@ export default function QueueControlCard({
                   className="rounded-xl border border-gray-200 bg-white px-4 py-3"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-2.5">
                       <span className="text-xl font-black tabular-nums text-[#111827]">
                         {call.tokenCode}
                       </span>
@@ -180,6 +217,7 @@ export default function QueueControlCard({
                           ? t("supervisor.inService")
                           : t("supervisor.called")}
                       </span>
+                      {token && renderRequestBadges(token)}
                     </div>
                     <span className="flex items-center gap-1.5 text-sm font-bold text-gray-600">
                       <Ticket size={15} className="text-[#BE185D]" aria-hidden="true" />
@@ -219,13 +257,14 @@ export default function QueueControlCard({
                 key={token.id}
                 className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-gray-200 bg-[#FAFAFC] px-3 py-2"
               >
-                <span className="flex items-center gap-2">
+                <span className="flex flex-wrap items-center gap-2">
                   <span className="grid size-6 place-items-center rounded-full bg-white text-xs font-black text-gray-700">
                     {index + 1}
                   </span>
                   <span className="text-base font-black tabular-nums text-[#111827]">
                     {token.tokenCode}
                   </span>
+                  {renderRequestBadges(token)}
                   <span className="truncate text-sm text-gray-600">
                     {token.applicantName ?? ""}
                   </span>

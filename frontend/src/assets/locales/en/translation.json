@@ -85,11 +85,13 @@
     "newEnrollment": "New biometric enrollment",
     "demographicUpdate": "Demographic update or correction",
     "reissue": "Card re-issuance or lost card recovery",
-    "priority": "Priority or assisted service"
+    "priority": "Priority or assisted service",
+    "pickup": "Printed ID card pickup"
   },
   "document": {
     "existingId": "Existing ID (Kebele or National ID)",
     "kebeleId": "Kebele ID",
+    "claimSlip": "Claim slip",
     "birthCertificate": "Birth certificate",
     "residencyProof": "Residency proof",
     "passportPhoto": "Passport photo",
@@ -387,7 +389,36 @@
     "pausedBody": "Calls resume when a supervisor reopens this service.",
     "closedTitle": "Service closed",
     "closedBody": "This service is not accepting applicants right now.",
-    "reconnecting": "Reconnecting — showing the last known queue"
+    "reconnecting": "Reconnecting — showing the last known queue",
+    "filtersLabel": "Filter service counters",
+    "filterAll": "All Counters",
+    "filterActive": "Active Queues",
+    "filterOpen": "Open",
+    "filterPaused": "Paused",
+    "headlineLead": "Live Queue &",
+    "headlineAccent": "Counter Status.",
+    "servingNow": "Serving Now",
+    "openServices": "Open Services",
+    "activeCount": "{{count}} active",
+    "standby": "Standby",
+    "countersTitle": "Service Counters ({{count}})",
+    "telemetry": "Live queue telemetry",
+    "emptyFilter": "No counters match this filter",
+    "showAll": "Show All Counters"
+  },
+  "lookup": {
+    "title": "Track an existing service request",
+    "subtitle": "Check your review status, preparing stage, or pickup ticket using your request code and the last 4 digits of your phone number.",
+    "resume": "Resume {{code}}",
+    "codeLabel": "Request code",
+    "codePlaceholder": "e.g. REQ-001",
+    "phoneLabel": "Last 4 phone digits",
+    "submit": "Track Request",
+    "checking": "Checking...",
+    "errorCode": "Enter your request code (for example REQ-001).",
+    "errorPhone": "Enter the last 4 digits of the phone number used on the request.",
+    "errorNotFound": "No service request matched that code and phone number.",
+    "demoHint": "Demo requests: REQ-001 / 3344 (Pending) or REQ-002 / 5566 (Preparing)."
   },
   "notFound": {
     "title": "Page not found",

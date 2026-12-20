@@ -1,9 +1,9 @@
 import { Navigate, createBrowserRouter } from "react-router-dom";
 import LoginPage from "../pages/LoginPage";
 import OfficeManagerPage from "../pages/OfficeManagerPage";
+import OfficerConsolePage from "../pages/OfficerConsolePage";
 import SuperAdminPage from "../pages/SuperAdminPage";
 import SupervisorDashboardPage from "../pages/SupervisorDashboardPage";
-import RolePlaceholderPage from "../pages/RolePlaceholderPage";
 import NotFoundPage from "../pages/NotFoundPage";
 import ProtectedRoute from "./ProtectedRoute";
 
@@ -44,11 +44,7 @@ export const router = createBrowserRouter([
     path: "/officer",
     element: (
       <ProtectedRoute role="BOOTH_OFFICER">
-        <RolePlaceholderPage
-          title="Booth Officer Console"
-          subtitle="Frontline Booth Operations"
-          description="Signed in as Booth Officer. Booth selection, Call Next, 3-minute grace timer, Recall, and outcome actions will be enabled in Phase 5."
-        />
+        <OfficerConsolePage />
       </ProtectedRoute>
     ),
   },

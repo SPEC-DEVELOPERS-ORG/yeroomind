@@ -994,8 +994,26 @@ function centerServices(state: EngineState, centerId: string): Service[] {
   return state.services.filter((service) => service.centerId === centerId);
 }
 
-function buildQueues(state: EngineState): ServiceQueueSummary[] {
-  return centerServices(state, state.center.id).map((service) => {
+function resolveCenter(state: EngineState, officeId?: string | null): Center {
+  if (officeId && officeId.trim()) {
+    const normalized = officeId.trim();
+    const mappedCenterId = normalized.replace(/^office-/, "center-");
+    const found = state.centers.find(
+      (item) =>
+        item.id === normalized ||
+        item.id === mappedCenterId ||
+        item.code.toUpperCase() === normalized.toUpperCase(),
+    );
+    if (found) return found;
+  }
+  return state.center;
+}
+
+function buildQueues(
+  state: EngineState,
+  centerId: string = state.center.id,
+): ServiceQueueSummary[] {
+  return centerServices(state, centerId).map((service) => {
     const tokens = state.tokens.filter((token) => token.serviceId === service.id);
     const active = tokens
       .filter((token) => isActive(token.status))
@@ -1025,10 +1043,13 @@ function buildQueues(state: EngineState): ServiceQueueSummary[] {
   });
 }
 
-function buildStats(state: EngineState): DailyStats {
+function buildStats(
+  state: EngineState,
+  centerId: string = state.center.id,
+): DailyStats {
   const today = toLocalDateKey();
   const centerServiceIds = new Set(
-    centerServices(state, state.center.id).map((service) => service.id),
+    centerServices(state, centerId).map((service) => service.id),
   );
   const tokens = state.tokens.filter(
     (token) =>
@@ -1397,31 +1418,34 @@ export function engineRescheduleByCitizen(
   }, true);
 }
 
-export function engineSupervisorData(): SupervisorData {
+export function engineSupervisorData(
+  officeId?: string | null,
+): SupervisorData {
   return commit((state) => {
+    const activeCenter = resolveCenter(state, officeId);
     const today = toLocalDateKey();
-    const services = centerServices(state, state.center.id);
+    const services = centerServices(state, activeCenter.id);
     const serviceIds = new Set(services.map((service) => service.id));
     return {
-      center: { ...state.center },
+      center: { ...activeCenter },
       services: services.map((service) => ({
         ...service,
         requiredDocs: [...service.requiredDocs],
       })),
       booths: state.booths
-        .filter((booth) => booth.centerId === state.center.id)
+        .filter((booth) => booth.centerId === activeCenter.id)
         .map((booth) => ({ ...booth })),
-      stats: buildStats(state),
+      stats: buildStats(state, activeCenter.id),
       tokens: state.tokens
         .filter(
           (token) =>
             token.serviceDate === today && serviceIds.has(token.serviceId),
         )
         .map((token) => ({ ...token })),
-      queues: buildQueues(state),
+      queues: buildQueues(state, activeCenter.id),
       events: state.events.map((event) => ({ ...event })),
       requests: state.requests
-        .filter((item) => item.centerId === state.center.id)
+        .filter((item) => item.centerId === activeCenter.id)
         .map((item) => cloneServiceRequest(item)),
       config: { ...state.config },
       version: state.version,
