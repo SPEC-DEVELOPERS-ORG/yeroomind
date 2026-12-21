@@ -29,7 +29,7 @@ test.describe("Citizen Portal — Office Directory, Service Requests & Display",
   });
 
   test("submits a PENDING service request and shows dual-visit tracker", async ({ page }) => {
-    await page.goto("/c/JM-NID-01/join/service-nid");
+    await page.goto("/c/JM-NID-01/services/service-nid");
 
     await expect(
       page.getByRole("heading", { name: /New biometric enrollment/i }),

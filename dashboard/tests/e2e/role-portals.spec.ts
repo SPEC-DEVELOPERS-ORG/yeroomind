@@ -38,11 +38,11 @@ test.describe("Dashboard — Role-Based Portals & Workflows", () => {
     await loginAs(page, "manager@yeroomind.gov.et", "Manager@123");
     await expect(page).toHaveURL(/\/manager$/);
 
-    await expect(page.getByRole("tab", { name: /Staff/i })).toBeVisible();
-    await page.getByRole("tab", { name: /Services/i }).click();
+    await expect(page.getByRole("button", { name: /^Staff \(/i })).toBeVisible();
+    await page.getByRole("button", { name: /^Services \(/i }).click();
     await expect(page.getByText(/New Biometric Enrollment/i)).toBeVisible();
 
-    await page.getByRole("tab", { name: /Booths/i }).click();
+    await page.getByRole("button", { name: /^Booths & Desks \(/i }).click();
     await expect(page.getByText(/Booth 01|Pickup Desk/i).first()).toBeVisible();
   });
 
