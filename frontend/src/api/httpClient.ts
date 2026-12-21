@@ -26,6 +26,8 @@ const API_ERROR_CODES = new Set<ApiErrorCode>([
   "BOOTH_NOT_FOUND",
   "RECALL_LIMIT",
   "RATE_LIMITED",
+  "REQUEST_NOT_FOUND",
+  "REJECTION_REASON_REQUIRED",
 ]);
 
 function isApiErrorCode(value: unknown): value is ApiErrorCode {
