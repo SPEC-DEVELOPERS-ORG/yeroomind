@@ -5,7 +5,9 @@ import helmet from "helmet";
 import { checkDatabaseHealth } from "./config/db.js";
 import { env } from "./config/env.js";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
+import { adminRouter } from "./modules/admin/admin.routes.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
+import { managerRouter } from "./modules/manager/manager.routes.js";
 
 export function createApp() {
   const app = express();
@@ -30,6 +32,8 @@ export function createApp() {
   });
 
   app.use("/api/auth", authRouter);
+  app.use("/api/admin", adminRouter);
+  app.use("/api/manager", managerRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
