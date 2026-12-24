@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { joinRateLimiter } from "../../middleware/rateLimit.js";
 import { requireCitizenAccess } from "../../middleware/rbac.js";
 import { validate } from "../../middleware/validate.js";
 import {
@@ -39,6 +40,7 @@ citizenRouter.get(
 // Citizen service requests (no ticket issued yet)
 citizenRouter.post(
   "/services/:serviceId/requests",
+  joinRateLimiter,
   submitServiceRequestController,
 );
 citizenRouter.post("/requests/lookup", lookupServiceRequestController);
@@ -49,7 +51,11 @@ citizenRouter.get(
 );
 
 // Direct queue join & citizen token actions
-citizenRouter.post("/services/:serviceId/join", joinServiceController);
+citizenRouter.post(
+  "/services/:serviceId/join",
+  joinRateLimiter,
+  joinServiceController,
+);
 citizenRouter.get(
   "/tokens/:tokenId",
   requireCitizenAccess,

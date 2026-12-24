@@ -1,10 +1,17 @@
 import type { NextFunction, Request, Response } from "express";
 import {
+  emitQueueUpdated,
+  emitRequestUpdated,
+  emitTokenUpdated,
+  triggerReadyNotificationsForService,
+} from "../realtime/realtime.service.js";
+import {
   validateApplicantSubmission,
   validateLookupInput,
 } from "./citizen.schema.js";
 import {
   cancelCitizenToken,
+  enrichTokenById,
   getCenterWithServices,
   getCitizenToken,
   getPublicQueue,
@@ -80,6 +87,8 @@ export async function submitServiceRequestController(
       req.params.serviceId as string,
       input,
     );
+    void emitRequestUpdated(result.request.centerCode, result.request);
+    void emitQueueUpdated(result.request.centerCode);
     res.status(201).json(result);
   } catch (error) {
     next(error);
@@ -121,6 +130,12 @@ export async function joinServiceController(
   try {
     const input = validateApplicantSubmission(req.body, false);
     const result = await joinServiceQueue(req.params.serviceId as string, input);
+    void enrichTokenById(result.tokenId)
+      .then(async (token) => {
+        await emitTokenUpdated(token.centerCode, token);
+        await emitQueueUpdated(token.centerCode);
+      })
+      .catch(() => undefined);
     res.status(201).json(result);
   } catch (error) {
     next(error);
@@ -147,6 +162,9 @@ export async function cancelTokenController(
 ): Promise<void> {
   try {
     const token = await cancelCitizenToken(req.params.tokenId as string);
+    void emitTokenUpdated(token.centerCode, token);
+    void emitQueueUpdated(token.centerCode);
+    void triggerReadyNotificationsForService(token.serviceId, token.serviceDate);
     res.status(200).json(token);
   } catch (error) {
     next(error);
@@ -160,6 +178,9 @@ export async function rescheduleTokenController(
 ): Promise<void> {
   try {
     const token = await rescheduleCitizenToken(req.params.tokenId as string);
+    void emitTokenUpdated(token.centerCode, token);
+    void emitQueueUpdated(token.centerCode);
+    void triggerReadyNotificationsForService(token.serviceId, token.serviceDate);
     res.status(200).json(token);
   } catch (error) {
     next(error);
