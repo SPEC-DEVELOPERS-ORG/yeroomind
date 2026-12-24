@@ -7,8 +7,10 @@ import { env } from "./config/env.js";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
 import { adminRouter } from "./modules/admin/admin.routes.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
+import { boothsRouter } from "./modules/booths/booths.routes.js";
 import { citizenRouter } from "./modules/citizen/citizen.routes.js";
 import { managerRouter } from "./modules/manager/manager.routes.js";
+import { supervisorRouter } from "./modules/supervisor/supervisor.routes.js";
 
 export function createApp() {
   const app = express();
@@ -35,6 +37,8 @@ export function createApp() {
   app.use("/api/auth", authRouter);
   app.use("/api/admin", adminRouter);
   app.use("/api/manager", managerRouter);
+  app.use("/api", supervisorRouter);
+  app.use("/api", boothsRouter);
   app.use("/api", citizenRouter);
 
   app.use(notFoundHandler);
