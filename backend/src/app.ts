@@ -10,6 +10,7 @@ import { authRouter } from "./modules/auth/auth.routes.js";
 import { boothsRouter } from "./modules/booths/booths.routes.js";
 import { citizenRouter } from "./modules/citizen/citizen.routes.js";
 import { managerRouter } from "./modules/manager/manager.routes.js";
+import { getRealtimeStats } from "./modules/realtime/realtime.service.js";
 import { supervisorRouter } from "./modules/supervisor/supervisor.routes.js";
 
 export function createApp() {
@@ -30,6 +31,13 @@ export function createApp() {
     res.status(dbOk ? 200 : 503).json({
       status: dbOk ? "ok" : "degraded",
       database: dbOk ? "connected" : "disconnected",
+      timestamp: new Date().toISOString(),
+    });
+  });
+
+  app.get("/api/realtime/status", (_req, res) => {
+    res.status(200).json({
+      ...getRealtimeStats(),
       timestamp: new Date().toISOString(),
     });
   });

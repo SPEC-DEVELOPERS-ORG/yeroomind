@@ -4,6 +4,7 @@ import { Server as SocketIOServer } from "socket.io";
 import { createApp } from "./app.js";
 import { db } from "./config/db.js";
 import { env } from "./config/env.js";
+import { initRealtime } from "./modules/realtime/realtime.service.js";
 
 const logger = pino({ name: "yeroomind-backend" });
 const app = createApp();
@@ -16,9 +17,7 @@ export const io = new SocketIOServer(server, {
   },
 });
 
-io.on("connection", (socket) => {
-  logger.info({ socketId: socket.id }, "Socket connected");
-});
+initRealtime(io);
 
 server.listen(env.port, () => {
   logger.info({ port: env.port, env: env.nodeEnv }, "YerooMind backend running");
